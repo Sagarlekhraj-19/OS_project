@@ -1,0 +1,62 @@
+Script started on 2026-09-22 17:35:51+05:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="107" LINES="30"]
+[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-[00m$    pytest server/kernel_regression_test.py -v --noconftest
+[?2004l[1m=========================================== test session starts ===========================================[0m
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /home/sagar/Milestone-1-/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/sagar/Milestone-1-
+[1mcollecting ... [0m[1mcollected 14 items                                                                                        [0m
+
+server/kernel_regression_test.py::test_case[thread_stack] [32mPASSED[0m[32m                                    [  7%][0m
+server/kernel_regression_test.py::test_case[canary] [32mPASSED[0m[32m                                          [ 14%][0m
+server/kernel_regression_test.py::test_case[mem_rlimit_as] [32mPASSED[0m[32m                                   [ 21%][0m
+server/kernel_regression_test.py::test_case[mem_inherit] [32mPASSED[0m[32m                                     [ 28%][0m
+server/kernel_regression_test.py::test_case[exec_rlimit] [32mPASSED[0m[32m                                     [ 35%][0m
+server/kernel_regression_test.py::test_case[cpu_rlimit] [32mPASSED[0m[32m                                      [ 42%][0m
+server/kernel_regression_test.py::test_case[cpu_sleep] [32mPASSED[0m[32m                                       [ 50%][0m
+server/kernel_regression_test.py::test_case[cap_rlimit] [32mPASSED[0m[32m                                      [ 57%][0m
+server/kernel_regression_test.py::test_case[getentropy] [32mPASSED[0m[32m                                      [ 64%][0m
+server/kernel_regression_test.py::test_case[wx_reject] [32mPASSED[0m[32m                                       [ 71%][0m
+server/kernel_regression_test.py::test_case[id_priv] [32mPASSED[0m[32m                                         [ 78%][0m
+server/kernel_regression_test.py::test_canary_per_exec [32mPASSED[0m[32m                                       [ 85%][0m
+server/kernel_regression_test.py::test_stack_aslr [32mPASSED[0m[32m                                            [ 92%][0m
+server/kernel_regression_test.py::test_usertests_clean [32mPASSED[0m[32m                                       [100%][0m
+
+[32m===================================== [32m[1m14 passed[0m[32m in 112.26s (0:01:52)[0m[32m ======================================[0m
+[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-[00m$    pytest server/distinf_regression_test.py -v --noconftest
+[?2004l[1m=========================================== test session starts ===========================================[0m
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /home/sagar/Milestone-1-/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/sagar/Milestone-1-
+[1mcollecting ... [0m[1mcollected 8 items                                                                                         [0m
+
+server/distinf_regression_test.py::test_ring_generates 
+
+[32mPASSED[0m[32m                                       [ 12%][0m
+server/distinf_regression_test.py::test_matches_single_node [32mPASSED[0m[32m                                  [ 25%][0m
+server/distinf_regression_test.py::test_survives_worker_loss[mid_ring] [33mSKIPPED[0m (long run; set D...)[32m [ 37%][0m
+server/distinf_regression_test.py::test_survives_worker_loss[tail] [33mSKIPPED[0m (long run; set DISTI...)[32m [ 50%][0m
+server/distinf_regression_test.py::test_capability_lie_is_refused [33mSKIPPED[0m (long run; set DISTIN...)[32m [ 62%][0m
+server/distinf_regression_test.py::test_corrupted_output_is_not_detected[signflip] [33mSKIPPED[0m (lon...)[32m [ 75%][0m
+server/distinf_regression_test.py::test_corrupted_output_is_not_detected[zero] [33mSKIPPED[0m (long ru...)[32m [ 87%][0m
+server/distinf_regression_test.py::test_capability_lie_above_probe_ceiling_is_accepted [33mSKIPPED[0m[32m      [100%][0m
+
+[32m================================ [32m[1m2 passed[0m, [33m6 skipped[0m[32m in 232.64s (0:03:52)[0m[32m =================================[0m
+[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-[00m$ 
+[?2004l[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-[00m$ 
+[?2004l[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-[00m$    pytest server/weightfetch_regression_test.py -v --noconftest
+[?2004l[1m=========================================== test session starts ===========================================[0m
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /home/sagar/Milestone-1-/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/sagar/Milestone-1-
+[1mcollecting ... [0m[1mcollected 4 items                                                                                         [0m
+
+server/weightfetch_regression_test.py::test_range_fetch_is_byte_exact[range_digest_aligned] [32mPASSED[0m[32m  [ 25%][0m
+server/weightfetch_regression_test.py::test_range_fetch_is_byte_exact[range_digest_unaligned] [32mPASSED[0m[32m [ 50%][0m
+server/weightfetch_regression_test.py::test_undeclared_flow_is_rate_limited [32mPASSED[0m[32m                  [ 75%][0m
+server/weightfetch_regression_test.py::test_worker_survives_absent_master [32mPASSED[0m[32m                    [100%][0m
+
+[32m=========================================== [32m[1m4 passed[0m[32m in 28.11s[0m[32m ============================================[0m
+[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-[00m$    pytest server/weightfetch_regression_test.py -v --noconftest[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kexit
+[?2004lexit
+
+Script done on 2026-09-22 17:49:27+05:00 [COMMAND_EXIT_CODE="0"]

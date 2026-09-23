@@ -1,0 +1,22 @@
+flowchart TD
+    A["generate()<br/>32 steps"] --> B["forward()<br/>llama_core.c:742<br/>32 calls"]
+    B --> C["rmsnorm<br/>416 calls"]
+    C --> D["llama_block()<br/>llama_core.c:653<br/>6 layers x 32 = 192 calls"]
+    D --> E["matmul: Q, K, V<br/>3 per layer"]
+    E --> F["multihead_attention<br/>192 calls"]
+    F --> G["matmul: output projection<br/>1 per layer"]
+    G --> H["matmul: FFN w1, w3, w2<br/>3 per layer"]
+    H -->|"next layer"| D
+    D --> I["final matmul<br/>classifier, 1 per token"]
+    I --> J["sample -> decode"]
+    J -->|"next token"| A
+
+    K["<b>matmul: 1,376 calls</b><br/>= 32 tokens x 43<br/>89-92% of warm-run time"]
+    K -.->|"dominant cost"| E
+
+    classDef hot fill:#8B1A1A,stroke:#5c1111,color:#fff,rx:6,ry:6
+    classDef warm fill:#174EA6,stroke:#0f3576,color:#fff,rx:6,ry:6
+    classDef cool fill:#E8F0FA,stroke:#174EA6,color:#0f3576,rx:6,ry:6
+    class K,E,G,H hot
+    class D,B,F warm
+    class A,C,I,J cool

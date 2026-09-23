@@ -1,0 +1,78 @@
+Script started on 2026-09-22 17:49:51+05:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="107" LINES="30"]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$   cd xv6-riscv
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$ riscv64-unknown-elf-nm kernel/kernel | grep -E ' [tT] ' > ../evidence/D_kernel_text_symbols.txt
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$  wc -l ../evidence/D_kernel_text_symbols.txt
+
+263 ../evidence/D_kernel_text_symbols.txt
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$    riscv64-unknown-elf-nm kernel/kernel | grep -E ' (net_rx|__stack_chk_fail|__stack_chk_guard|capable|flags2perm|kexec|rand64|sys_capdrop|sys_capget|sys_exec|sys_get 
+entropy|sys_getrlimit|sys_setrlimit|sys_rdcycle|sys_rdinstret)$'
+
+0000000080001e80 T __stack_chk_fail
+000000008000cbb0 D __stack_chk_guard
+00000000800069d6 T capable
+0000000080004884 T flags2perm
+000000008000489e T kexec
+00000000800099c6 T net_rx
+0000000080001f3c T rand64
+0000000080001ad8 T sys_capdrop
+0000000080001ac0 T sys_capget
+0000000080005838 T sys_exec
+0000000080001b46 T sys_getentropy
+0000000080001a44 T sys_getrlimit
+0000000080001506 T sys_rdcycle
+0000000080001526 T sys_rdinstret
+0000000080001982 T sys_setrlimit
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$    riscv64-unknown-elf-objdump -d --disassemble=sys_exec kernel/kernel | head -40
+
+
+kernel/kernel:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000080005838 <sys_exec>:
+    80005838:	7145                	addi	sp,sp,-464
+    8000583a:	e786                	sd	ra,456(sp)
+    8000583c:	e3a2                	sd	s0,448(sp)
+    8000583e:	0b80                	addi	s0,sp,464
+    80005840:	00007797          	auipc	a5,0x7
+    80005844:	37078793          	addi	a5,a5,880 # 8000cbb0 <__stack_chk_guard>
+    80005848:	6398                	ld	a4,0(a5)
+    8000584a:	fce43423          	sd	a4,-56(s0)
+    8000584e:	4701                	li	a4,0
+    80005850:	e3840593          	addi	a1,s0,-456
+    80005854:	4505                	li	a0,1
+    80005856:	bd7fb0ef          	jal	8000142c <argaddr>
+    8000585a:	08000613          	li	a2,128
+    8000585e:	f4840593          	addi	a1,s0,-184
+    80005862:	4501                	li	a0,0
+    80005864:	be5fb0ef          	jal	80001448 <argstr>
+    80005868:	87aa                	mv	a5,a0
+    8000586a:	557d                	li	a0,-1
+    8000586c:	0c07c463          	bltz	a5,80005934 <sys_exec+0xfc>
+    80005870:	ff26                	sd	s1,440(sp)
+    80005872:	fb4a                	sd	s2,432(sp)
+    80005874:	f74e                	sd	s3,424(sp)
+    80005876:	f352                	sd	s4,416(sp)
+    80005878:	10000613          	li	a2,256
+    8000587c:	4581                	li	a1,0
+    8000587e:	e4840513          	addi	a0,s0,-440
+    80005882:	92bfa0ef          	jal	800001ac <memset>
+    80005886:	e4840493          	addi	s1,s0,-440
+    8000588a:	89a6                	mv	s3,s1
+    8000588c:	4901                	li	s2,0
+    8000588e:	02000a13          	li	s4,32
+    80005892:	00391513          	slli	a0,s2,0x3
+    80005896:	e4040593          	addi	a1,s0,-448
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$    grep -c '^#define SYS_' kernel/syscall.h
+
+59
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$    cd ..
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    exit
+
+exit
+
+Script done on 2026-09-22 17:50:52+05:00 [COMMAND_EXIT_CODE="0"]

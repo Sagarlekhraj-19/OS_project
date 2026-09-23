@@ -1,0 +1,1314 @@
+Script started on 2026-09-22 17:18:41+05:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="110" LINES="30"]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ source .venv/bin/activate
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ ./boot.sh
+
+xv6 kernel is booting
+
+Scheduler: Round Robin (Default)
+hart 2 starting
+hart 1 starting
+init: starting sh
+$ llama -t 0 -n 32 -i "Once upon a time"
+ No cached data found for llm_weights. Fetching from server...
+PASS    llm_weights fetched and cached in shared memory (ID: 0).
+
+ No cached data found for llm_tokenizer. Fetching from server...
+PASS    llm_tokenizer fetched and cached in shared memory (ID: 1).
+
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big
+
+achieved tok/s: 5.220613
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+ fetch_model_weights        1    74575    74575 74575.00   90.73%
+              matmul     1376     5496     5564     3.99    6.76%
+     fetch_tokenizer        1      771      771   771.00    0.93%
+              encode        1      585      585   585.00    0.71%
+             forward       32     6072      395   189.75    0.48%
+            generate        1     6794      120  6794.00    0.14%
+ multihead_attention      192       52       62     0.27    0.07%
+             rmsnorm      416       31       55     0.07    0.06%
+   build_transformer        1       29       30    29.00    0.03%
+     build_tokenizer        1       17       17    17.00    0.02%
+              sample       28        6        7     0.21    0.00%
+              decode       32        5        6     0.15    0.00%
+       build_sampler        1        2        2     2.00    0.00%
+==================================================================
+Total Time: 82319 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial      1.7 MB (1843200 bytes)
+             Peak     66.5 MB (69750784 bytes)
+            Final     66.5 MB (69750784 bytes)
+
+TIMING:
+     Total (E2EL)    82319 ms
+        Inference     5938 ms
+
+LLM METRICS:
+             TTFT    77300 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate     5.22 tokens/sec
+==================================================================
+
+$ QEMU: Terminated
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    ls -l evidence/
+
+total 0
+-rw-r--r-- 1 sagar sagar 0 Sep 22 17:18 A_single_node.txt
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    script -q evidence/C_weight_fetch.txt
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ ./boot.sh
+
+xv6 kernel is booting
+
+Scheduler: Round Robin (Default)
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ testftp
+Starting LLM file transfer test...
+PASS    Successfully fetched tokenizer: 433869 bytes
+  Final SHA-256: 50a52ef822ee9e83de5ce9d0be0a025a773d019437f58b5ff9dcafb063ec
+e361
+---
+PASS    Successfully fetched weights: 60816028 bytes
+  Final SHA-256: cd590644d963867a2b6e5a1107f51fad663c41d79c149fbecbbb1f95fa81f49a
+PASS   LLM file transfer test completed
+$ QEMU: Terminated
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ exit
+
+exit
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    ls -l evidence/
+
+total 8
+-rw-r--r-- 1 sagar sagar 4096 Sep 22 17:26 A_single_node.txt
+-rw-r--r-- 1 sagar sagar 1010 Sep 22 17:29 C_weight_fetch.txt
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    nano evidence/A_single_node.txt
+
+==[ Reading... ][ Read 84 lines ]  GNU nano 8.7.1                            evidence/A_single_node.txt                                     
+^G Help^O Write Out   ^F Where Is    ^K Cut^T Execute     ^C Location    M-U Undo
+^X Exit^R Read File   ^\ Replace     ^U Paste^J Justify     ^/ Go To Line  M-E Redo
+Script started on 2026-09-22 17:18:41+05:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="110" LINES="3>^[[?2004h^[]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-^G^[[01;32msagar@DESKTOP-KC68DQ7^[[00m:^[[01;34m~/Miles>^[[?2004l^M^[[?2004h(.venv) ^[]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-^G^[[01;32msagar@DESKTOP-KC68DQ7^[[0>^[[?2004l^M
+xv6 kernel is booting
+Scheduler: Round Robin (Default)
+hart 2 starting
+hart 1 starting
+init: starting sh
+$ llama -t 0 -n 32 -i "Once upon a time"
+^[[35m No cached data found for llm_weights. Fetching from server...^[[0m
+^[[32mPASS    llm_weights fetched and cached in shared memory (ID: 0).
+^[[0m
+^[[35m No cached data found for llm_tokenizer. Fetching from server...^[[0m
+^[[32mPASS    llm_tokenizer fetched and cached in shared memory (ID: 1).
+^[[0m
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, >achieved tok/s: 5.220613
+==================================================================FUNCTION PROFILING
+      M-D DOS Format       M-A Append   M-B Backup File      ^T BrowseC Cancel      M-M Mac Format       M-P Prepend   ^Q Discard buffer
+Write to File: evidence/A_single_node.txt                                                                       [ Writing... ][ Wrote 84 lines ]^O Write Out   ^F Where Is    ^K Cut ^T Execute     ^C Location    M-U UndoX Exit  ^R Read File   ^\ Replace     ^U Paste^J Justify     ^/ Go To Line  M-E Redo
+
+>(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pkill -f qemu-system-riscv64 || true
+
+ipt -q evidence/B_ring_2workers.txt(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    script -q evidence/B_ring_2workers.txt
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    python server/distinf_sim.py --workers 2 --model 1 --steps 32 --prompt "Once upon a time"
+
+[sim] staging 3 prebuilt node image(s)...
+[sim] starting host mcast switch (weight server on the segment)...
+[sim] booting 3 node(s) (timeout 240s each)...
+[sim] master: expecting 2 worker(s), model 1 (stories15M), 32 tokens
+[sim] OK  worker1 registered (0.6s)
+[sim] OK  worker2 registered (0.6s)
+[sim] OK  2 worker(s) registered (serialized)
+[sim] OK  layers assigned
+[sim] OK  worker1 shard resident (42s)
+[sim] OK  worker2 shard resident (43s)
+[sim] OK  all shards resident -- generating
+
+[sim] ==== generated ====
+Once upon a time , there was a little girl named L ily . She loved to play outside in the sun sh ine . One day , she saw a big
+[sim] ===================
+[sim] ==================== run summary ====================
+[sim]  topology      master 10.0.0.2 + 2 worker(s) | model 1 (stories15M) | 32 steps
+[sim]  build         3 image(s) in 0s
+[sim]  boot          master 9s | worker1 9s | worker2 9s
+[sim]  registration  worker1 0.6s | worker2 0.6s   (serialized)
+[sim]  layers        w1 [0,3) | w2 [3,6)
+[sim]  shard fetch   worker1 42s | worker2 43s
+[sim]  final ring    2/2 worker(s)
+[sim]  generation    32 token(s) in 77.7s
+[sim]  latency       latency/token (avg over 32): ring rtt 2050175 us = compute 311339 us + network 1738836 us | master 333507 us | 0.4 tok/s
+[sim]  rpc drops     malformed 0 | rate-limited 0 | bad-prog 0 | unknown-proc 0
+[sim]  logs          /tmp/distinf_sim/{master,worker1..N}.log
+[sim]  result        PASS
+[sim] =====================================================
+[sim] PASS
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    exit
+
+exit
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  mkdir -p evidence/ring2_logs
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    cp /tmp/distinf_sim/*.log evidence/ring2_logs/
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    ls -l evidence/ evidence/ring2_logs/
+
+evidence/:
+total 20
+-rw-r--r-- 1 sagar sagar 8192 Sep 22 17:30 A_single_node.txt
+-rw-r--r-- 1 sagar sagar 2082 Sep 22 17:35 B_ring_2workers.txt
+-rw-r--r-- 1 sagar sagar 1010 Sep 22 17:29 C_weight_fetch.txt
+drwxr-xr-x 2 sagar sagar 4096 Sep 22 17:35 ring2_logs
+
+evidence/ring2_logs/:
+total 32
+-rw-r--r-- 1 sagar sagar  6277 Sep 22 17:35 master.log
+-rw-r--r-- 1 sagar sagar 10015 Sep 22 17:35 worker1.log
+-rw-r--r-- 1 sagar sagar  9946 Sep 22 17:35 worker2.log
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pkill -f qemu-system-riscv64 || true
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  script -q evidence/F_regression.tx
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pytest server/kernel_regression_test.py -v --noconftest
+
+=========================================== test session starts ===========================================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /home/sagar/Milestone-1-/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/sagar/Milestone-1-
+collecting ... 
+collected 14 items                                                                                        
+
+server/kernel_regression_test.py::test_case[thread_stack] PASSED                                    [  7%]
+server/kernel_regression_test.py::test_case[canary] PASSED                                          [ 14%]
+server/kernel_regression_test.py::test_case[mem_rlimit_as] PASSED                                   [ 21%]
+server/kernel_regression_test.py::test_case[mem_inherit] PASSED                                     [ 28%]
+server/kernel_regression_test.py::test_case[exec_rlimit] PASSED                                     [ 35%]
+server/kernel_regression_test.py::test_case[cpu_rlimit] PASSED                                      [ 42%]
+server/kernel_regression_test.py::test_case[cpu_sleep] PASSED                                       [ 50%]
+server/kernel_regression_test.py::test_case[cap_rlimit] PASSED                                      [ 57%]
+server/kernel_regression_test.py::test_case[getentropy] PASSED                                      [ 64%]
+server/kernel_regression_test.py::test_case[wx_reject] PASSED                                       [ 71%]
+server/kernel_regression_test.py::test_case[id_priv] PASSED                                         [ 78%]
+server/kernel_regression_test.py::test_canary_per_exec PASSED                                       [ 85%]
+server/kernel_regression_test.py::test_stack_aslr PASSED                                            [ 92%]
+server/kernel_regression_test.py::test_usertests_clean PASSED                                       [100%]
+
+===================================== 14 passed in 112.26s (0:01:52) ======================================
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pytest server/distinf_regression_test.py -v --noconftest
+
+=========================================== test session starts ===========================================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /home/sagar/Milestone-1-/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/sagar/Milestone-1-
+collecting ... 
+collected 8 items                                                                                         
+
+server/distinf_regression_test.py::test_ring_generates 
+
+PASSED                                       [ 12%]
+server/distinf_regression_test.py::test_matches_single_node PASSED                                  [ 25%]
+server/distinf_regression_test.py::test_survives_worker_loss[mid_ring] SKIPPED (long run; set D...) [ 37%]
+server/distinf_regression_test.py::test_survives_worker_loss[tail] SKIPPED (long run; set DISTI...) [ 50%]
+server/distinf_regression_test.py::test_capability_lie_is_refused SKIPPED (long run; set DISTIN...) [ 62%]
+server/distinf_regression_test.py::test_corrupted_output_is_not_detected[signflip] SKIPPED (lon...) [ 75%]
+server/distinf_regression_test.py::test_corrupted_output_is_not_detected[zero] SKIPPED (long ru...) [ 87%]
+server/distinf_regression_test.py::test_capability_lie_above_probe_ceiling_is_accepted SKIPPED      [100%]
+
+================================ 2 passed, 6 skipped in 232.64s (0:03:52) =================================
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pytest server/weightfetch_regression_test.py -v --noconftest
+
+=========================================== test session starts ===========================================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /home/sagar/Milestone-1-/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/sagar/Milestone-1-
+collecting ... 
+collected 4 items                                                                                         
+
+server/weightfetch_regression_test.py::test_range_fetch_is_byte_exact[range_digest_aligned] PASSED  [ 25%]
+server/weightfetch_regression_test.py::test_range_fetch_is_byte_exact[range_digest_unaligned] PASSED [ 50%]
+server/weightfetch_regression_test.py::test_undeclared_flow_is_rate_limited PASSED                  [ 75%]
+server/weightfetch_regression_test.py::test_worker_survives_absent_master PASSED                    [100%]
+
+=========================================== 4 passed in 28.11s ============================================
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pytest server/weightfetch_regression_test.py -v --noconftestexit
+
+exit
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ mv evidence/F_regression.tx evidence/F_regression.txt
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ grep -E "passed|failed|skipped in" evidence/F_regression.txt
+
+===================================== 14 passed in 112.26s (0:01:52) ======================================
+
+================================ 2 passed, 6 skipped in 232.64s (0:03:52) =================================
+
+=========================================== 4 passed in 28.11s ============================================
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  script -q evidence/D_kernel_static.txt
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$   cd xv6-riscv
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$ riscv64-unknown-elf-nm kernel/kernel | grep -E ' [tT] ' > ../evidence/D_kernel_text_symbols.txt
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$  wc -l ../evidence/D_kernel_text_symbols.txt
+
+263 ../evidence/D_kernel_text_symbols.txt
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$    riscv64-unknown-elf-nm kernel/kernel | grep -E ' (net_rx|__stack_chk_fail|__stack_chk_guard|capable|flags2perm|kexec|rand64|sys_capdrop|sys_capget|sys_exec|sys_get 
+entropy|sys_getrlimit|sys_setrlimit|sys_rdcycle|sys_rdinstret)$'
+
+0000000080001e80 T __stack_chk_fail
+000000008000cbb0 D __stack_chk_guard
+00000000800069d6 T capable
+0000000080004884 T flags2perm
+000000008000489e T kexec
+00000000800099c6 T net_rx
+0000000080001f3c T rand64
+0000000080001ad8 T sys_capdrop
+0000000080001ac0 T sys_capget
+0000000080005838 T sys_exec
+0000000080001b46 T sys_getentropy
+0000000080001a44 T sys_getrlimit
+0000000080001506 T sys_rdcycle
+0000000080001526 T sys_rdinstret
+0000000080001982 T sys_setrlimit
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$    riscv64-unknown-elf-objdump -d --disassemble=sys_exec kernel/kernel | head -40
+
+
+kernel/kernel:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000080005838 <sys_exec>:
+    80005838:	7145                	addi	sp,sp,-464
+    8000583a:	e786                	sd	ra,456(sp)
+    8000583c:	e3a2                	sd	s0,448(sp)
+    8000583e:	0b80                	addi	s0,sp,464
+    80005840:	00007797          	auipc	a5,0x7
+    80005844:	37078793          	addi	a5,a5,880 # 8000cbb0 <__stack_chk_guard>
+    80005848:	6398                	ld	a4,0(a5)
+    8000584a:	fce43423          	sd	a4,-56(s0)
+    8000584e:	4701                	li	a4,0
+    80005850:	e3840593          	addi	a1,s0,-456
+    80005854:	4505                	li	a0,1
+    80005856:	bd7fb0ef          	jal	8000142c <argaddr>
+    8000585a:	08000613          	li	a2,128
+    8000585e:	f4840593          	addi	a1,s0,-184
+    80005862:	4501                	li	a0,0
+    80005864:	be5fb0ef          	jal	80001448 <argstr>
+    80005868:	87aa                	mv	a5,a0
+    8000586a:	557d                	li	a0,-1
+    8000586c:	0c07c463          	bltz	a5,80005934 <sys_exec+0xfc>
+    80005870:	ff26                	sd	s1,440(sp)
+    80005872:	fb4a                	sd	s2,432(sp)
+    80005874:	f74e                	sd	s3,424(sp)
+    80005876:	f352                	sd	s4,416(sp)
+    80005878:	10000613          	li	a2,256
+    8000587c:	4581                	li	a1,0
+    8000587e:	e4840513          	addi	a0,s0,-440
+    80005882:	92bfa0ef          	jal	800001ac <memset>
+    80005886:	e4840493          	addi	s1,s0,-440
+    8000588a:	89a6                	mv	s3,s1
+    8000588c:	4901                	li	s2,0
+    8000588e:	02000a13          	li	s4,32
+    80005892:	00391513          	slli	a0,s2,0x3
+    80005896:	e4040593          	addi	a1,s0,-448
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$    grep -c '^#define SYS_' kernel/syscall.h
+
+59
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/xv6-riscvsagar@DESKTOP-KC68DQ7:~/Milestone-1-/xv6-riscv$    cd ..
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    exit
+
+exit
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ pkill -f qemu-system-riscv64 || true
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ ./boot-gdb.sh
+
+
+xv6 kernel is booting
+
+Scheduler: Round Robin (Default)
+init: starting sh
+$ ls
+
+.              1 1 1728
+..             1 1 1728
+README         2 2 2425
+cat            2 3 109376
+canarytest     2 4 108328
+rlimittest     2 5 119256
+randtest       2 6 115072
+aslrtest       2 7 107568
+wxtest         2 8 108248
+wxbad          2 9 18704
+idtest         2 10 115840
+echo           2 11 108232
+forktest       2 12 20584
+grep           2 13 116912
+init           2 14 108688
+kill           2 15 108168
+ln             2 16 107968
+ls             2 17 115664
+mkdir          2 18 108216
+rm             2 19 108200
+sh             2 20 131904
+stressfs       2 21 109096
+usertests      2 22 264560
+grind          2 23 124640
+wc             2 24 110368
+zombie         2 25 107560
+logstress      2 26 110112
+forphan        2 27 108984
+dorphan        2 28 108416
+testftp        2 29 159912
+fputest        2 30 132704
+runtests       2 31 109176
+testxstdlib    2 32 130616
+testxmath      2 33 179160
+testxstrlib    2 34 115928
+testsha        2 35 130136
+testshm        2 36 121928
+llama          2 37 49960
+threadtest     2 38 154728
+testram        2 39 114152
+testperf       2 40 130080
+schedtest      2 41 117952
+xdr_test       2 42 135192
+rpc_test       2 43 200104
+distinf        2 44 74976
+shardspike     2 45 164200
+threadstack    2 46 109224
+timeout_test   2 47 115392
+cowtest        2 48 121064
+nettest        2 49 152000
+netecho        2 50 109032
+console        3 51 0
+stopforking    2 52 0
+x              2 53 1
+bigarg-ok      2 54 0
+junk           2 55 0
+$ $ QEMU: Terminated
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ script -q evidence/E_warmup.txt
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ cd warmup
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmupsagar@DESKTOP-KC68DQ7:~/Milestone-1-/warmup$ ls
+
+README.md  build  include
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmupsagar@DESKTOP-KC68DQ7:~/Milestone-1-/warmup$ riscv64-unknown-elf-nm build/challenge | grep -E ' [tT] '
+
+000000000001125c T __DATA_BEGIN__
+000000000001125c T __SDATA_BEGIN__
+000000000001125c T _edata
+000000000001023c T _start
+00000000000101a6 T bar
+00000000000101ea T compute
+00000000000100e8 T fib
+0000000000010160 T foo
+000000000001013e T helper
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmupsagar@DESKTOP-KC68DQ7:~/Milestone-1-/warmup$ for f in compute foo bar helper fib; do
+
+    echo>     echo "========== $f =========="
+
+>     riscv64-unknown-elf-objdump -d --disassemble=$f build/challenge | grep -E '<.*>:|jal|call'
+
+> done
+
+========== compute ==========
+00000000000101ea <compute>:
+   101fe:	f63ff0ef          	jal	10160 <foo>
+   1021a:	f8dff0ef          	jal	101a6 <bar>
+========== foo ==========
+0000000000010160 <foo>:
+   10174:	fcbff0ef          	jal	1013e <helper>
+   1018e:	f5bff0ef          	jal	100e8 <fib>
+========== bar ==========
+00000000000101a6 <bar>:
+   101c4:	f9dff0ef          	jal	10160 <foo>
+   101d2:	f8fff0ef          	jal	10160 <foo>
+========== helper ==========
+000000000001013e <helper>:
+========== fib ==========
+00000000000100e8 <fib>:
+   10116:	fd3ff0ef          	jal	100e8 <fib>
+   10128:	fc1ff0ef          	jal	100e8 <fib>
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmupsagar@DESKTOP-KC68DQ7:~/Milestone-1-/warmup$ cd ..
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ exit
+
+exit
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ riscv64-unknown-elf-objdump -d --disassemble=_start warmup/build/challenge | grep -E '<.*>:|jal'
+
+000000000001023c <_start>:
+   10246:	fa5ff0ef          	jal	101ea <compute>
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ riscv64-unknown-elf-objdump -d warmup/build/challenge | grep -E '\sj\s+[0-9a-f]+ <(compute|foo|bar|helper|fib)>$'
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ pkill -f qemu-system-riscv64 || true
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ script -q evidence/G_baseline_single.txt
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ XV6_CPUS=1 ./boot.sh
+
+
+xv6 kernel is booting
+
+Scheduler: Round Robin (Default)
+init: starting sh
+$ llama -t 0 -n 32 -i "Once upon a time"
+ No cached data found for llm_weights. Fetching from server...
+PASS    llm_weights fetched and cached in shared memory (ID: 0).
+
+ No cached data found for llm_tokenizer. Fetching from server...
+PASS    llm_tokenizer fetched and cached in shared memory (ID: 1).
+
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big
+
+achieved tok/s: 4.471368
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+ fetch_model_weights        1    65388    65388 65388.00   89.23%
+              matmul     1376     6748     6783     4.90    9.25%
+     fetch_tokenizer        1      510      510   510.00    0.69%
+             forward       32     7088      214   221.50    0.29%
+              encode        1      193      193   193.00    0.26%
+ multihead_attention      192       49       57     0.25    0.07%
+            generate        1     7349       51  7349.00    0.06%
+             rmsnorm      416       22       37     0.05    0.05%
+   build_transformer        1       20       20    20.00    0.02%
+              sample       28       10       13     0.35    0.01%
+     build_tokenizer        1       11       11    11.00    0.01%
+       build_sampler        1        1        1     1.00    0.00%
+              decode       32        0        1     0.00    0.00%
+==================================================================
+Total Time: 73370 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial      1.7 MB (1843200 bytes)
+             Peak     66.5 MB (69763072 bytes)
+            Final     66.5 MB (69763072 bytes)
+
+TIMING:
+     Total (E2EL)    73370 ms
+        Inference     6933 ms
+
+LLM METRICS:
+             TTFT    67552 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate     4.47 tokens/sec
+==================================================================
+
+$ llama -t 0 -n 32 -i "The quick brown fox"
+PASS    Cached data found (segment: llm_weights, ID: 0). Ready for use.
+PASS    Cached data found (segment: llm_tokenizer, ID: 1). Ready for use.
+thread_create: sharing user memory with main process (pid=7)
+thread_create: sharing user memory with main process (pid=7)
+thread_create: sharing user memory with main process (pid=7)
+The quick brown fox was walking through the forest. He was looking for something to eat. Suddenly, he saw a big, juicy apple.
+
+achieved tok/s: 4.258241
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+              matmul     1376     7097     7138     5.15   91.51%
+             forward       32     7439      218   232.46    2.79%
+              encode        1      205      205   205.00    2.62%
+            generate        1     7711       56  7711.00    0.71%
+ multihead_attention      192       53       55     0.27    0.70%
+             rmsnorm      416       15       30     0.03    0.38%
+     fetch_tokenizer        1       28       28    28.00    0.35%
+ fetch_model_weights        1       27       27    27.00    0.34%
+   build_transformer        1       21       21    21.00    0.26%
+     build_tokenizer        1       12       12    12.00    0.15%
+              sample       27        8        8     0.29    0.10%
+       build_sampler        1        1        1     1.00    0.01%
+              decode       32        1        1     0.03    0.01%
+==================================================================
+Total Time: 7875 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial     60.2 MB (63197184 bytes)
+             Peak     66.5 MB (69812224 bytes)
+            Final     66.5 MB (69812224 bytes)
+
+TIMING:
+     Total (E2EL)     7875 ms
+        Inference     7280 ms
+
+LLM METRICS:
+             TTFT     1907 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate     4.25 tokens/sec
+==================================================================
+
+$ llama -t 0 -n 32 -i "In the beginning"
+PASS    Cached data found (segment: llm_weights, ID: 0). Ready for use.
+PASS    Cached data found (segment: llm_tokenizer, ID: 1). Ready for use.
+thread_create: sharing user memory with main process (pid=11)
+thread_create: sharing user memory with main process (pid=11)
+thread_create: sharing user memory with main process (pid=11)
+In the beginning of the village, there was a little girl named Lucy. She was three years old and loved to explore. One day, she was walking through
+
+achieved tok/s: 4.490150
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+              matmul     1376     6733     6774     4.89   91.38%
+             forward       32     7064      201   220.75    2.71%
+              encode        1      183      183   183.00    2.46%
+            generate        1     7320       63  7320.00    0.84%
+ multihead_attention      192       51       63     0.26    0.84%
+ fetch_model_weights        1       29       29    29.00    0.39%
+             rmsnorm      416       16       26     0.03    0.35%
+     fetch_tokenizer        1       25       25    25.00    0.33%
+   build_transformer        1       21       21    21.00    0.28%
+     build_tokenizer        1       17       17    17.00    0.22%
+              sample       29        5        7     0.17    0.09%
+              decode       32        1        3     0.03    0.04%
+       build_sampler        1        1        1     1.00    0.01%
+==================================================================
+Total Time: 7479 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial     60.3 MB (63234048 bytes)
+             Peak     66.5 MB (69832704 bytes)
+            Final     66.5 MB (69832704 bytes)
+
+TIMING:
+     Total (E2EL)     7479 ms
+        Inference     6904 ms
+
+LLM METRICS:
+             TTFT     1466 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate     4.49 tokens/sec
+==================================================================
+
+$ x
+exec x failed
+$ x
+exec x failed
+$ QEMU: Terminated
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  riscv64-unknown-elf-objdump -d --disassemble=_start warmup/build/challenge | grep -E '<.*>:|jal'
+
+000000000001023c <_start>:
+   10246:	fa5ff0ef          	jal	101ea <compute>
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    riscv64-unknown-elf-objdump -d warmup/build/challenge | grep -E '\sj\s+[0-9a-f]+ <(compute|foo|bar|helper|fib)>$'
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$   pkill -f qemu-system-riscv64 || true
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  script -q evidence/H_baseline_ring2.txt
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$   python server/distinf_sim.py --workers 2 --model 1 --steps 32 --prompt "Once upon a time" --smp 1
+
+[sim] staging 3 prebuilt node image(s)...
+[sim] starting host mcast switch (weight server on the segment)...
+[sim] booting 3 node(s) (timeout 240s each)...
+[sim] master: expecting 2 worker(s), model 1 (stories15M), 32 tokens
+[sim] OK  worker1 registered (0.5s)
+[sim] OK  worker2 registered (0.5s)
+[sim] OK  2 worker(s) registered (serialized)
+
+[sim] OK  layers assigned
+[sim] OK  worker1 shard resident (27s)
+[sim] OK  worker2 shard resident (27s)
+[sim] OK  all shards resident -- generating
+
+[sim] ==== generated ====
+Once upon a time , there was a little girl named L ily . She loved to play outside in the sun sh ine . One day , she saw a big
+[sim] ===================
+[sim] ==================== run summary ====================
+[sim]  topology      master 10.0.0.2 + 2 worker(s) | model 1 (stories15M) | 32 steps
+[sim]  build         3 image(s) in 0s
+[sim]  boot          master 2s | worker1 2s | worker2 3s
+[sim]  registration  worker1 0.5s | worker2 0.5s   (serialized)
+[sim]  layers        w1 [0,3) | w2 [3,6)
+[sim]  shard fetch   worker1 27s | worker2 27s
+[sim]  final ring    2/2 worker(s)
+[sim]  generation    32 token(s) in 23.1s
+[sim]  latency       latency/token (avg over 32): ring rtt 394643 us = compute 183486 us + network 211157 us | master 321344 us | 2.5 tok/s
+[sim]  rpc drops     malformed 0 | rate-limited 0 | bad-prog 0 | unknown-proc 0
+[sim]  logs          /tmp/distinf_sim/{master,worker1..N}.log
+[sim]  result        PASS
+[sim] =====================================================
+[sim] PASS
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ exit
+
+exit
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  mkdir -p evidence/ring2_baseline_logs
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ cp /tmp/distinf_sim/*.log evidence/ring2_baseline_logs/
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    exit
+
+exit
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    ls -l evidence/
+
+total 108
+-rw-r--r-- 1 sagar sagar 36864 Sep 22 18:07 A_single_node.txt
+-rw-r--r-- 1 sagar sagar  2082 Sep 22 17:35 B_ring_2workers.txt
+-rw-r--r-- 1 sagar sagar  1010 Sep 22 17:29 C_weight_fetch.txt
+-rw-r--r-- 1 sagar sagar  4724 Sep 22 18:01 D_kernel_gdb.txt
+-rw-r--r-- 1 sagar sagar  4369 Sep 22 17:50 D_kernel_static.txt
+-rw-r--r-- 1 sagar sagar  7576 Sep 22 17:50 D_kernel_text_symbols.txt
+-rw-r--r-- 1 sagar sagar  2634 Sep 22 18:03 E_warmup.txt
+-rw-r--r-- 1 sagar sagar  6455 Sep 22 17:49 F_regression.txt
+-rw-r--r-- 1 sagar sagar 11400 Sep 22 18:12 G_baseline_single.txt
+-rw-r--r-- 1 sagar sagar  2211 Sep 22 18:11 H_baseline_ring2.txt
+drwxr-xr-x 2 sagar sagar  4096 Sep 22 18:11 ring2_baseline_logs
+drwxr-xr-x 2 sagar sagar  4096 Sep 22 17:35 ring2_logs
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$   riscv64-unknown-elf-objdump -d --disassemble=_start warmup/build/challenge | grep -E '<.*>:|jal'
+
+000000000001023c <_start>:
+   10246:	fa5ff0ef          	jal	101ea <compute>
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    riscv64-unknown-elf-objdump -d warmup/build/challenge | grep -E '\sj\s+[0-9a-f]+ <(compute|foo|bar|helper|fib)>$'
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  pkill -f qemu-system-riscv64 || true
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ script -q evidence/I_baseline_ring3.txt
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ python server/distinf_sim.py --workers 3 --model 1 --steps 32 --prompt "Once upon a time" --smp 1
+
+[sim] staging 4 prebuilt node image(s)...
+[sim] starting host mcast switch (weight server on the segment)...
+[sim] booting 4 node(s) (timeout 280s each)...
+[sim] master: expecting 3 worker(s), model 1 (stories15M), 32 tokens
+[sim] OK  worker1 registered (0.5s)
+[sim] OK  worker2 registered (0.5s)
+[sim] OK  worker3 registered (0.5s)
+[sim] OK  3 worker(s) registered (serialized)
+[sim] OK  layers assigned
+[sim] OK  worker3 shard resident (19s)
+[sim] OK  worker2 shard resident (20s)
+[sim] OK  worker1 shard resident (20s)
+[sim] OK  all shards resident -- generating
+
+[sim] ==== generated ====
+Once upon a time , there was a little girl named L ily . She loved to play outside in the sun sh ine . One day , she saw a big
+[sim] ===================
+[sim] ==================== run summary ====================
+[sim]  topology      master 10.0.0.2 + 3 worker(s) | model 1 (stories15M) | 32 steps
+[sim]  build         4 image(s) in 0s
+[sim]  boot          master 3s | worker1 3s | worker2 3s | worker3 3s
+[sim]  registration  worker1 0.5s | worker2 0.5s | worker3 0.5s   (serialized)
+[sim]  layers        w1 [0,2) | w2 [2,4) | w3 [4,6)
+[sim]  shard fetch   worker3 19s | worker2 20s | worker1 20s
+[sim]  final ring    3/3 worker(s)
+[sim]  generation    32 token(s) in 34.4s
+[sim]  latency       latency/token (avg over 32): ring rtt 617844 us = compute 241723 us + network 376121 us | master 445802 us | 1.6 tok/s
+[sim]  rpc drops     malformed 0 | rate-limited 0 | bad-prog 0 | unknown-proc 0
+[sim]  logs          /tmp/distinf_sim/{master,worker1..N}.log
+[sim]  result        PASS
+[sim] =====================================================
+[sim] PASS
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  exit
+
+exit
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ mkdir -p evidence/ring3_baseline_logs
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  cp /tmp/distinf_sim/*.log evidence/ring3_baseline_logs/
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  ls evidence/ring3_baseline_logs/
+
+master.log  worker1.log  worker2.log  worker3.log
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    cat > evidence/J_counters.gdb << 'EOF'
+
+ak sys_>    break sys_exec
+
+>    commands
+
+>    silent
+
+>    set $c0 = $cycle
+
+>    set $i0 = $instret
+
+>    printf "EXEC  c0=%llu  i0=%llu\n", $c0, $i0
+
+>    continue
+
+>    end
+
+>    break sys_exit
+
+>    commands
+
+>    silent
+
+>    set $c1 = $cycle
+
+>    set $i1 = $instret
+
+>    printf "EXIT  cycles=%llu  instret=%llu\n", $c1 - $c0, $i1 - $i0
+
+ontinue
+>    continue
+
+>    end
+
+>    EOF
+
+>    cat evidence/J_counters.gdb
+
+> 
+
+> ^C
+
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    printf '%s\n' \
+
+ 'break >      'break sys_exec' \
+
+>      'commands' \
+
+>      'silent' \
+
+>      'set $c0 = $cycle' \
+
+>      'set $i0 = $instret' \
+
+>      'printf "EXEC  c0=%llu  i0=%llu\n", $c0, $i0' \
+
+>      'continue' \
+
+>      'end' \
+
+>      'break sys_exit' \
+
+>      'commands' \
+
+>      'silent' \
+
+>      'set $c1 = $cycle' \
+
+>      'set $i1 = $instret' \
+
+>      'printf "EXIT  cycles=%llu  instret=%llu\n", $c1 - $c0, $i1 - $i0' \
+
+continue>      'continue' \
+
+>      'end' \
+
+>      > evidence/J_counters.gdb
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    cat evidence/J_counters.gdb
+
+break sys_exec
+commands
+silent
+set $c0 = $cycle
+set $i0 = $instret
+printf "EXEC  c0=%llu  i0=%llu\n", $c0, $i0
+continue
+end
+break sys_exit
+commands
+silent
+set $c1 = $cycle
+set $i1 = $instret
+printf "EXIT  cycles=%llu  instret=%llu\n", $c1 - $c0, $i1 - $i0
+continue
+end
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ pkill -f qemu-system-riscv64 || true
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ XV6_CPUS=1 ./boot-gdb.sh
+
+
+xv6 kernel is booting
+
+Scheduler: Round Robin (Default)
+init: starting sh
+$ llama -t 0 -n 32 -i "Once upon a time"
+ No cached data found for llm_weights. Fetching from server...
+PASS    llm_weights fetched and cached in shared memory (ID: 0).
+
+ No cached data found for llm_tokenizer. Fetching from server...
+PASS    llm_tokenizer fetched and cached in shared memory (ID: 1).
+
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big
+
+achieved tok/s: 4.474595
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+ fetch_model_weights        1    75805    75805 75805.00   90.42%
+              matmul     1376     6693     6746     4.86    8.04%
+     fetch_tokenizer        1      573      573   573.00    0.68%
+              encode        1      266      266   266.00    0.31%
+             forward       32     7086      237   221.43    0.28%
+ multihead_attention      192       54       60     0.28    0.07%
+            generate        1     7422       58  7422.00    0.06%
+             rmsnorm      416       26       44     0.06    0.05%
+   build_transformer        1       21       21    21.00    0.02%
+     build_tokenizer        1       13       13    13.00    0.01%
+              sample       28        9        9     0.32    0.01%
+              decode       32        2        2     0.06    0.00%
+       build_sampler        1        1        1     1.00    0.00%
+==================================================================
+Total Time: 83922 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial      1.7 MB (1843200 bytes)
+             Peak     66.5 MB (69758976 bytes)
+            Final     66.5 MB (69758976 bytes)
+
+TIMING:
+     Total (E2EL)    83922 ms
+        Inference     6928 ms
+
+LLM METRICS:
+             TTFT    78049 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate     4.47 tokens/sec
+==================================================================
+
+$ llama -t 0 -n 32 -i "The quick brown fox"
+PASS    Cached data found (segment: llm_weights, ID: 0). Ready for use.
+PASS    Cached data found (segment: llm_tokenizer, ID: 1). Ready for use.
+thread_create: sharing user memory with main process (pid=7)
+thread_create: sharing user memory with main process (pid=7)
+thread_create: sharing user memory with main process (pid=7)
+The quick brown fox was walking through the forest. He was looking for something to eat. Suddenly, he saw a big, juicy apple.
+
+achieved tok/s: 4.360056
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+              matmul     1376     6881     6922     5.00   90.70%
+             forward       32     7258      238   226.81    3.11%
+              encode        1      204      204   204.00    2.67%
+            generate        1     7534       58  7534.00    0.76%
+ multihead_attention      192       52       58     0.27    0.76%
+             rmsnorm      416       18       41     0.04    0.53%
+ fetch_model_weights        1       32       32    32.00    0.41%
+     fetch_tokenizer        1       30       30    30.00    0.39%
+   build_transformer        1       21       21    21.00    0.27%
+     build_tokenizer        1       13       13    13.00    0.17%
+              sample       27        8        9     0.29    0.11%
+              decode       32        4        4     0.12    0.05%
+       build_sampler        1        1        1     1.00    0.01%
+==================================================================
+Total Time: 7701 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial     60.2 MB (63188992 bytes)
+             Peak     66.5 MB (69791744 bytes)
+            Final     66.5 MB (69791744 bytes)
+
+TIMING:
+     Total (E2EL)     7701 ms
+        Inference     7110 ms
+
+LLM METRICS:
+             TTFT     2047 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate     4.36 tokens/sec
+==================================================================
+
+$ llama -t 0 -n 32 -i "In the beginning"
+PASS    Cached data found (segment: llm_weights, ID: 0). Ready for use.
+PASS    Cached data found (segment: llm_tokenizer, ID: 1). Ready for use.
+thread_create: sharing user memory with main process (pid=11)
+thread_create: sharing user memory with main process (pid=11)
+thread_create: sharing user memory with main process (pid=11)
+In the beginning of the village, there was a little girl named Lucy. She was three years old and loved to explore. One day, she was walking through
+
+achieved tok/s: 4.490801
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+              matmul     1376     6657     6712     4.83   90.55%
+             forward       32     7048      230   220.25    3.10%
+              encode        1      193      193   193.00    2.60%
+            generate        1     7316       64  7316.00    0.86%
+ multihead_attention      192       53       62     0.27    0.83%
+             rmsnorm      416       21       44     0.05    0.59%
+ fetch_model_weights        1       31       32    31.00    0.43%
+     fetch_tokenizer        1       28       28    28.00    0.37%
+   build_transformer        1       22       22    22.00    0.29%
+     build_tokenizer        1       13       13    13.00    0.17%
+              sample       29        7        9     0.24    0.12%
+              decode       32        0        2     0.00    0.02%
+       build_sampler        1        1        1     1.00    0.01%
+==================================================================
+Total Time: 7481 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial     60.3 MB (63234048 bytes)
+             Peak     66.6 MB (69844992 bytes)
+            Final     66.6 MB (69844992 bytes)
+
+TIMING:
+     Total (E2EL)     7481 ms
+        Inference     6903 ms
+
+LLM METRICS:
+             TTFT     1430 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate     4.49 tokens/sec
+==================================================================
+
+$ QEMU: Terminated
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ sed 's/-gdb tcp::26000 -S/-icount shift=0 -gdb tcp::26000 -S/' boot-gdb.sh > boot-gdb-icount.sh
+
+  chmod +x boot-gdb-icount.sh(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    chmod +x boot-gdb-icount.sh
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$   grep -n "icount" boot-gdb-icount.sh
+
+25:  -icount shift=0 -gdb tcp::26000 -S
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  pkill -f qemu-system-riscv64 || true
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$   XV6_CPUS=1 ./boot-gdb-icount.sh
+
+
+xv6 kernel is booting
+
+Scheduler: Round Robin (Default)
+init: starting sh
+$ llama -t 0 -n 32 -i "Once upon a time"
+ No cached data found for llm_weights. Fetching from server...
+PASS    llm_weights fetched and cached in shared memory (ID: 0).
+
+ No cached data found for llm_tokenizer. Fetching from server...
+PASS    llm_tokenizer fetched and cached in shared memory (ID: 1).
+
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+thread_create: sharing user memory with main process (pid=3)
+Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big
+
+achieved tok/s: 13.864042
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+ fetch_model_weights        1    27634    27634 27634.00   91.11%
+              matmul     1376     2224     2225     1.61    7.33%
+     fetch_tokenizer        1      203      203   203.00    0.66%
+              encode        1      137      137   137.00    0.45%
+             forward       32     2297       53    71.78    0.17%
+   build_transformer        1       33       33    33.00    0.10%
+ multihead_attention      192       16       16     0.08    0.05%
+     build_tokenizer        1       11       11    11.00    0.03%
+            generate        1     2446        6  2446.00    0.01%
+              sample       28        6        6     0.21    0.01%
+             rmsnorm      416        2        3     0.00    0.00%
+       build_sampler        1        1        1     1.00    0.00%
+              decode       32        0        0     0.00    0.00%
+==================================================================
+Total Time: 30344 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial      1.7 MB (1839104 bytes)
+             Peak     66.5 MB (69734400 bytes)
+            Final     66.5 MB (69734400 bytes)
+
+TIMING:
+     Total (E2EL)    30344 ms
+        Inference     2236 ms
+
+LLM METRICS:
+             TTFT    28464 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate    13.86 tokens/sec
+==================================================================
+
+$ llama -t 0 -n 32 -i "The quick brown fox"
+PASS    Cached data found (segment: llm_weights, ID: 0). Ready for use.
+PASS    Cached data found (segment: llm_tokenizer, ID: 1). Ready for use.
+thread_create: sharing user memory with main process (pid=7)
+thread_create: sharing user memory with main process (pid=7)
+thread_create: sharing user memory with main process (pid=7)
+The quick brown fox was walking through the forest. He was looking for something to eat. Suddenly, he saw a big, juicy apple.
+
+achieved tok/s: 13.864042
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+              matmul     1376     2246     2247     1.63   89.84%
+              encode        1      136      136   136.00    5.43%
+             forward       32     2305       39    72.03    1.55%
+   build_transformer        1       33       33    33.00    1.31%
+ multihead_attention      192       15       15     0.07    0.59%
+     build_tokenizer        1       12       12    12.00    0.47%
+ fetch_model_weights        1        6        6     6.00    0.23%
+             rmsnorm      416        4        4     0.00    0.15%
+     fetch_tokenizer        1        3        3     3.00    0.11%
+              sample       27        3        3     0.11    0.11%
+       build_sampler        1        2        2     2.00    0.07%
+            generate        1     2445        1  2445.00    0.03%
+              decode       32        0        0     0.00    0.00%
+==================================================================
+Total Time: 2517 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial     60.2 MB (63197184 bytes)
+             Peak     66.5 MB (69799936 bytes)
+            Final     66.5 MB (69799936 bytes)
+
+TIMING:
+     Total (E2EL)     2517 ms
+        Inference     2236 ms
+
+LLM METRICS:
+             TTFT      709 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate    13.86 tokens/sec
+==================================================================
+
+$ llama -t 0 -n 32 -i "In the beginning"
+PASS    Cached data found (segment: llm_weights, ID: 0). Ready for use.
+PASS    Cached data found (segment: llm_tokenizer, ID: 1). Ready for use.
+thread_create: sharing user memory with main process (pid=11)
+thread_create: sharing user memory with main process (pid=11)
+thread_create: sharing user memory with main process (pid=11)
+In the beginning of the village, there was a little girl named Lucy. She was three years old and loved to explore. One day, she was walking through
+
+achieved tok/s: 13.851653
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+              matmul     1376     2236     2236     1.62   89.36%
+              encode        1      136      136   136.00    5.43%
+             forward       32     2302       44    71.93    1.75%
+   build_transformer        1       34       34    34.00    1.35%
+ multihead_attention      192       19       19     0.09    0.75%
+     build_tokenizer        1       12       12    12.00    0.47%
+ fetch_model_weights        1        6        6     6.00    0.23%
+              sample       29        5        5     0.17    0.19%
+     fetch_tokenizer        1        3        3     3.00    0.11%
+             rmsnorm      416        3        3     0.00    0.11%
+       build_sampler        1        2        2     2.00    0.07%
+            generate        1     2445        2  2445.00    0.07%
+              decode       32        0        0     0.00    0.00%
+==================================================================
+Total Time: 2518 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial     60.3 MB (63234048 bytes)
+             Peak     66.5 MB (69832704 bytes)
+            Final     66.5 MB (69832704 bytes)
+
+TIMING:
+     Total (E2EL)     2518 ms
+        Inference     2238 ms
+
+LLM METRICS:
+             TTFT      565 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate    13.85 tokens/sec
+==================================================================
+
+$ llama -t 0 -n 32 -i "The quick brown fox"
+PASS    Cached data found (segment: llm_weights, ID: 0). Ready for use.
+PASS    Cached data found (segment: llm_tokenizer, ID: 1). Ready for use.
+thread_create: sharing user memory with main process (pid=15)
+thread_create: sharing user memory with main process (pid=15)
+thread_create: sharing user memory with main process (pid=15)
+The quick brown fox was walking through the forest. He was looking for something to eat. Suddenly, he saw a big, juicy apple.
+
+achieved tok/s: 13.864042
+
+==================================================================
+                       FUNCTION PROFILING
+==================================================================
+            Function    Calls Total(ms) Self(ms)  Avg(ms)  Time(%)
+------------------------------------------------------------------
+              matmul     1376     2231     2233     1.62   89.31%
+              encode        1      136      136   136.00    5.44%
+             forward       32     2296       48    71.75    1.91%
+   build_transformer        1       33       33    33.00    1.32%
+     build_tokenizer        1       12       12    12.00    0.47%
+ multihead_attention      192       12       12     0.06    0.47%
+              sample       27        9        9     0.33    0.36%
+ fetch_model_weights        1        6        6     6.00    0.23%
+            generate        1     2445        4  2445.00    0.15%
+     fetch_tokenizer        1        3        3     3.00    0.11%
+             rmsnorm      416        2        3     0.00    0.11%
+       build_sampler        1        1        1     1.00    0.03%
+              decode       32        0        0     0.00    0.00%
+==================================================================
+Total Time: 2516 ms
+
+==================================================================
+                     SYSTEM PERFORMANCE METRICS
+==================================================================
+
+MEMORY USAGE:
+          Initial     60.3 MB (63270912 bytes)
+             Peak     66.6 MB (69869568 bytes)
+            Final     66.6 MB (69869568 bytes)
+
+TIMING:
+     Total (E2EL)     2516 ms
+        Inference     2236 ms
+
+LLM METRICS:
+             TTFT      708 ms
+
+THROUGHPUT:
+        Generated       31 tokens
+             Rate    13.86 tokens/sec
+==================================================================
+
+$ QEMU: Terminated
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ grep -E "EXEC|EXIT" evidence/K_counters_icount.txt
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ ls -l evidence/
+
+total 152
+-rw-r--r-- 1 sagar sagar 65536 Sep 22 18:40 A_single_node.txt
+-rw-r--r-- 1 sagar sagar  2082 Sep 22 17:35 B_ring_2workers.txt
+-rw-r--r-- 1 sagar sagar  1010 Sep 22 17:29 C_weight_fetch.txt
+-rw-r--r-- 1 sagar sagar  4724 Sep 22 18:01 D_kernel_gdb.txt
+-rw-r--r-- 1 sagar sagar  4369 Sep 22 17:50 D_kernel_static.txt
+-rw-r--r-- 1 sagar sagar  7576 Sep 22 17:50 D_kernel_text_symbols.txt
+-rw-r--r-- 1 sagar sagar  2634 Sep 22 18:03 E_warmup.txt
+-rw-r--r-- 1 sagar sagar  6455 Sep 22 17:49 F_regression.txt
+-rw-r--r-- 1 sagar sagar 11400 Sep 22 18:12 G_baseline_single.txt
+-rw-r--r-- 1 sagar sagar  2211 Sep 22 18:11 H_baseline_ring2.txt
+-rw-r--r-- 1 sagar sagar  2213 Sep 22 18:15 I_baseline_ring3.txt
+-rw-r--r-- 1 sagar sagar   269 Sep 22 18:19 J_counters.gdb
+-rw-r--r-- 1 sagar sagar  3636 Sep 22 18:27 J_counters.txt
+-rw-r--r-- 1 sagar sagar     0 Sep 22 18:31 K_counters_icount.txt
+drwxr-xr-x 2 sagar sagar  4096 Sep 22 18:11 ring2_baseline_logs
+drwxr-xr-x 2 sagar sagar  4096 Sep 22 17:35 ring2_logs
+drwxr-xr-x 2 sagar sagar  4096 Sep 22 18:15 ring3_baseline_logs
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ ^C
+
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ ps -ef | grep "[s]cript -q"
+
+sagar       3070    2589  0 17:18 pts/2    00:00:01 script -q evidence/A_single_node.txt
+sagar       3668    3319  0 18:31 pts/4    00:00:00 script -q evidence/K_counters_icount.txt
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ ls -l evidence/A_single_node.txt evidence/K_counters_icount.txt
+
+-rw-r--r-- 1 sagar sagar 65536 Sep 22 18:40 evidence/A_single_node.txt
+-rw-r--r-- 1 sagar sagar     0 Sep 22 18:31 evidence/K_counters_icount.txt
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ grep -E "EXEC|EXIT" evidence/K_counters_icount.txt
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ tty
+
+/dev/pts/3(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ kill 3668
+
+(.venv) ]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ kill 3070
+
+Script done on 2026-09-22 18:45:37+05:00 [COMMAND_EXIT_CODE="0"]

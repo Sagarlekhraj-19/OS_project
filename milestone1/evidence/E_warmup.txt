@@ -1,0 +1,41 @@
+Script started on 2026-09-22 18:03:27+05:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="107" LINES="30"]
+[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-[00m$ cd warmup
+[?2004l[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmup[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-/warmup[00m$ ls
+[?2004lREADME.md  [0m[01;34mbuild[0m  [01;34minclude[0m
+[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmup[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-/warmup[00m$ riscv64-unknown-elf-nm build/challenge | grep -E ' [tT] '
+[?2004l000000000001125c[01;31m[K T [m[K__DATA_BEGIN__
+000000000001125c[01;31m[K T [m[K__SDATA_BEGIN__
+000000000001125c[01;31m[K T [m[K_edata
+000000000001023c[01;31m[K T [m[K_start
+00000000000101a6[01;31m[K T [m[Kbar
+00000000000101ea[01;31m[K T [m[Kcompute
+00000000000100e8[01;31m[K T [m[Kfib
+0000000000010160[01;31m[K T [m[Kfoo
+000000000001013e[01;31m[K T [m[Khelper
+[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmup[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-/warmup[00m$ for f in compute foo bar helper fib; do
+[?2004l    echo[?2004h>     echo "========== $f =========="
+[?2004l[?2004h>     riscv64-unknown-elf-objdump -d --disassemble=$f build/challenge | grep -E '<.*>:|jal|call'
+[?2004l[?2004h> done
+[?2004l========== compute ==========
+00000000000101ea [01;31m[K<compute>:[m[K
+   101fe:	f63ff0ef          	[01;31m[Kjal[m[K	10160 <foo>
+   1021a:	f8dff0ef          	[01;31m[Kjal[m[K	101a6 <bar>
+========== foo ==========
+0000000000010160 [01;31m[K<foo>:[m[K
+   10174:	fcbff0ef          	[01;31m[Kjal[m[K	1013e <helper>
+   1018e:	f5bff0ef          	[01;31m[Kjal[m[K	100e8 <fib>
+========== bar ==========
+00000000000101a6 [01;31m[K<bar>:[m[K
+   101c4:	f9dff0ef          	[01;31m[Kjal[m[K	10160 <foo>
+   101d2:	f8fff0ef          	[01;31m[Kjal[m[K	10160 <foo>
+========== helper ==========
+000000000001013e [01;31m[K<helper>:[m[K
+========== fib ==========
+00000000000100e8 [01;31m[K<fib>:[m[K
+   10116:	fd3ff0ef          	[01;31m[Kjal[m[K	100e8 <fib>
+   10128:	fc1ff0ef          	[01;31m[Kjal[m[K	100e8 <fib>
+[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmup[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-/warmup[00m$ cd ..
+[?2004l[?2004h]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-[01;32msagar@DESKTOP-KC68DQ7[00m:[01;34m~/Milestone-1-[00m$ exit
+[?2004lexit
+
+Script done on 2026-09-22 18:03:57+05:00 [COMMAND_EXIT_CODE="0"]

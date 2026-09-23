@@ -1,0 +1,1792 @@
+% =====================================================================
+%  CSE331 Operating Systems -- Milestone 1
+%  Distributed Inference on xv6-RISC-V
+%
+%  BUILD:   pdflatex milestone1_report.tex   (run twice for TOC/refs)
+%
+%  LAYOUT EXPECTED NEXT TO THIS FILE:
+%     screenshots/1.png ... screenshots/39.png   (terminal captures)
+%     figures/F0_warmup.png ... figures/F7b_latency.png (rendered mermaid)
+%     figures/iba_logo.png                        (title page)
+%     figures/statediagram.png                    (copied from diagrams/)
+%
+%  Missing images render as a labelled placeholder box, so the document
+%  always compiles while you fill assets in.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- page geometry -------------------------------------------
+\usepackage[margin=2.4cm,top=2.6cm,bottom=2.6cm]{geometry}
+
+% ---------- fonts: modern sans -------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{courier}
+
+% ---------- colour palette (IBA maroon + modern blue) ---------------
+\usepackage{xcolor}
+\definecolor{ibaMaroon} {RGB}{139, 26, 26}
+\definecolor{ibaGold}   {RGB}{176,141, 68}
+\definecolor{accentBlue}{RGB}{ 23, 78,166}
+\definecolor{softBlue}  {RGB}{232,240,250}
+\definecolor{softGrey}  {RGB}{244,245,247}
+\definecolor{okGreen}   {RGB}{ 23,111, 60}
+\definecolor{okGreenBg} {RGB}{233,245,238}
+\definecolor{warnAmber} {RGB}{150, 95,  0}
+\definecolor{warnAmberBg}{RGB}{253,246,229}
+\definecolor{inkGrey}   {RGB}{ 60, 64, 72}
+
+% ---------- graphics, tables, boxes ---------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}{screenshots/}}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- section styling -----------------------------------------
+\titleformat{\section}
+  {\color{ibaMaroon}\Large\bfseries}
+  {\color{ibaMaroon}\thesection\quad}{0pt}{}
+  [\vspace{2pt}{\color{ibaGold}\titlerule[1.2pt]}]
+\titleformat{\subsection}
+  {\color{accentBlue}\large\bfseries}{\thesubsection\quad}{0pt}{}
+\titleformat{\subsubsection}
+  {\color{inkGrey}\normalsize\bfseries}{\thesubsubsection\quad}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+
+% ---------- headers --------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{inkGrey} CSE331 --- Milestone 1}
+\fancyhead[R]{\footnotesize\color{inkGrey} Distributed Inference on xv6-RISC-V}
+\fancyfoot[C]{\footnotesize\color{inkGrey}\thepage}
+
+% ---------- code listings -------------------------------------------
+\lstdefinestyle{shell}{
+  basicstyle=\ttfamily\footnotesize\color{inkGrey},
+  backgroundcolor=\color{softGrey},
+  breaklines=true, breakatwhitespace=false,
+  frame=leftline, framerule=2pt, rulecolor=\color{accentBlue},
+  framesep=7pt, xleftmargin=10pt,
+  columns=flexible, keepspaces=true, showstringspaces=false,
+  aboveskip=9pt, belowskip=9pt
+}
+\lstset{style=shell}
+
+% ---------- callout boxes -------------------------------------------
+\newtcolorbox{resultbox}[1][Result]{
+  enhanced, breakable, colback=okGreenBg, colframe=okGreen,
+  boxrule=0pt, leftrule=3pt, arc=2pt,
+  title={\bfseries #1}, coltitle=okGreen, fonttitle=\small\bfseries,
+  attach boxed title to top left={xshift=8pt,yshift=-2pt},
+  boxed title style={colback=okGreenBg, boxrule=0pt, arc=0pt},
+  top=10pt, left=8pt, right=8pt, bottom=7pt
+}
+\newtcolorbox{infobox}[1][What this gives us]{
+  enhanced, breakable, colback=softBlue, colframe=accentBlue,
+  boxrule=0pt, leftrule=3pt, arc=2pt,
+  title={\bfseries #1}, coltitle=accentBlue, fonttitle=\small\bfseries,
+  attach boxed title to top left={xshift=8pt,yshift=-2pt},
+  boxed title style={colback=softBlue, boxrule=0pt, arc=0pt},
+  top=10pt, left=8pt, right=8pt, bottom=7pt
+}
+\newtcolorbox{nextbox}[1][What we still need to find]{
+  enhanced, breakable, colback=warnAmberBg, colframe=warnAmber,
+  boxrule=0pt, leftrule=3pt, arc=2pt,
+  title={\bfseries #1}, coltitle=warnAmber, fonttitle=\small\bfseries,
+  attach boxed title to top left={xshift=8pt,yshift=-2pt},
+  boxed title style={colback=warnAmberBg, boxrule=0pt, arc=0pt},
+  top=10pt, left=8pt, right=8pt, bottom=7pt
+}
+\newtcolorbox{limitbox}[1][Limitation, stated explicitly]{
+  enhanced, breakable, colback=white, colframe=ibaMaroon,
+  boxrule=0pt, leftrule=3pt, arc=2pt,
+  title={\bfseries #1}, coltitle=ibaMaroon, fonttitle=\small\bfseries,
+  attach boxed title to top left={xshift=8pt,yshift=-2pt},
+  boxed title style={colback=white, boxrule=0pt, arc=0pt},
+  top=10pt, left=8pt, right=8pt, bottom=7pt
+}
+
+% ---------- stat card (for headline numbers) -------------------------
+\newcommand{\statcard}[2]{%
+  \begin{tcolorbox}[enhanced,colback=softBlue,colframe=softBlue,arc=4pt,
+    width=0.31\linewidth,halign=center,valign=center,height=2.5cm,
+    box align=top,nobeforeafter]
+    {\Large\bfseries\color{accentBlue} #1}\\[3pt]
+    {\footnotesize\color{inkGrey} #2}
+  \end{tcolorbox}}
+
+% ---------- safe image (compiles even if file missing) ---------------
+\newcommand{\safeimage}[2]{%
+  \IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fcolorbox{ibaMaroon}{softGrey}{\parbox[c][3.2cm][c]{#2\linewidth}%
+    {\centering\ttfamily\footnotesize\color{ibaMaroon} asset not yet placed:\\ \detokenize{#1}}}}}
+
+% ---------- screenshot helper ---------------------------------------
+% usage: \screenshot{7}{caption text}{0.92}
+\newcommand{\screenshot}[3]{%
+  \begin{figure}[H]\centering
+    \safeimage{screenshots/#1.png}{#3}
+    \caption{\textbf{Screenshot #1} --- #2}
+    \label{ss:#1}
+  \end{figure}}
+
+\newcommand{\TODO}[1]{\textcolor{ibaMaroon}{\textbf{[TO FILL: #1]}}}
+
+% =====================================================================
+\begin{document}
+% =====================================================================
+
+% ---------------------- TITLE PAGE ----------------------------------
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+\safeimage{figures/iba_logo.png}{0.42}\\[1.6cm]
+
+{\color{ibaGold}\rule{\linewidth}{1.4pt}}\\[0.5cm]
+{\Huge\bfseries\color{ibaMaroon} Distributed Inference\\[6pt] on xv6-RISC-V\par}
+\vspace{0.5cm}
+{\LARGE\color{inkGrey} Milestone 1 --- Understand and Characterise\par}
+\vspace{0.35cm}
+{\color{ibaGold}\rule{\linewidth}{1.4pt}}\\[1.4cm]
+
+{\large\color{accentBlue}\bfseries CSE331 --- Operating Systems\par}
+\vspace{0.25cm}
+{\large Institute of Business Administration, Karachi\par}
+\vspace{1.6cm}
+
+\begin{tabular}{rl}
+\textbf{Group Leader} & Sagar Lekhraj \quad(29325)\\[4pt]
+\textbf{Members} & Omar Khan \quad(31599)\\
+                 & Samee Mudassar \quad(30765)\\
+                 & Ibrahim Fareed \quad(30241)\\
+\end{tabular}
+
+\vfill
+{\footnotesize\color{inkGrey}
+Repository: \url{https://github.com/afafirfan/Milestone-1-}\\
+Analysed at commit \texttt{dd166bf} \quad$\cdot$\quad September 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Introduction and Objectives}
+% =====================================================================
+
+This milestone does not ask us to extend the system. It asks us to
+\emph{understand} an unfamiliar distributed inference stack built on top of
+xv6-RISC-V, and to \emph{characterise} it with measurements we can defend. Every
+later milestone will be judged against the baseline established here, so the
+governing constraint throughout has been that no number, address or line
+reference appears in this report unless it was produced on our own machine and
+captured in a transcript.
+
+\subsection{What the system is}
+
+The repository contains a modified xv6-RISC-V kernel, a set of user-space
+programs that perform Llama-architecture transformer inference inside the guest,
+a UDP file-transfer protocol for pulling model weights from a host-side server,
+and an ONC RPC layer over which a master node distributes transformer layers
+across a ring of worker nodes. A single node can run inference alone; two or
+more nodes can split the model by layer and pass activations around a ring.
+
+\subsection{What we set out to establish}
+
+\begin{infobox}[The five questions this milestone must answer]
+\begin{enumerate}[leftmargin=*,topsep=2pt,itemsep=3pt]
+  \item \textbf{Does it run at all, reproducibly, from a clean checkout?}
+        Without this, every measurement below is unrepeatable.
+  \item \textbf{What is the system made of?} Eight subsystems must be located
+        precisely enough that a reader can open the file and find the code.
+  \item \textbf{How does it differ from upstream xv6?} Quantified as added
+        system calls and added files.
+  \item \textbf{How fast is it, and where does the time go?} Wall-clock timing
+        plus the milestone's primary metric, instructions retired.
+  \item \textbf{Where does the implementation disagree with its own
+        documentation?} These are the observations that will matter when we
+        start changing code in Milestone 2.
+\end{enumerate}
+\end{infobox}
+
+\subsection{How to read this report}
+
+The narrative follows the order in which the work was actually done: bring the
+system up, prove each layer works, then measure. Four kinds of callout are used
+throughout.
+
+\begin{resultbox}[Result]
+Green boxes record what ran and what it produced. Every green box corresponds to
+a screenshot reproduced in this document and a transcript in the appendices.
+\end{resultbox}
+
+\begin{infobox}
+Blue boxes explain why a step matters --- what measurement it yields and which
+deliverable consumes it.
+\end{infobox}
+
+\begin{nextbox}
+Amber boxes state what remained unknown at that point and what we ran next to
+resolve it.
+\end{nextbox}
+
+\begin{limitbox}
+Maroon boxes record limitations. Where a value could not be obtained honestly,
+we say so rather than supplying a plausible one.
+\end{limitbox}
+
+% =====================================================================
+\section{Team Information and Contribution Track}
+% =====================================================================
+
+\subsection{Members}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\raggedright}p{4.2cm} l >{\raggedright\arraybackslash}p{7.4cm}}
+\toprule
+\rowcolor{softBlue}\textbf{Member} & \textbf{ERP} & \textbf{Role} \\
+\midrule
+Sagar Lekhraj  & 29325 & Group Leader \\
+Omar Khan      & 31599 & Member \\
+Samee Mudassar & 30765 & Member \\
+Ibrahim Fareed & 30241 & Member \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Division of work}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\raggedright}p{3.6cm} >{\raggedright\arraybackslash}p{11.4cm}}
+\toprule
+\rowcolor{softBlue}\textbf{Member} & \textbf{Contribution} \\
+\midrule
+\textbf{Sagar Lekhraj} &
+Initiated and coordinated the milestone; ran the end-to-end system bring-up,
+single-node and ring baselines, regression suites, kernel static inspection and
+live debugger traces, warm-up binary analysis, counter instrumentation
+(including the \texttt{-icount} method), source investigation behind the
+observations log, all figures, and the assembly of this report. \\
+\addlinespace
+\textbf{Omar Khan} &
+Environment setup: WSL2 and Ubuntu provisioning, installation and verification
+of the RISC-V toolchain, QEMU, \texttt{gdb-multiarch} and the Python
+dependencies. \\
+\addlinespace
+\textbf{Samee Mudassar} &
+Evidence capture: recording the terminal sessions and collecting the
+screenshots reproduced throughout this report. \\
+\addlinespace
+\textbf{Ibrahim Fareed} &
+Repository acquisition and management: cloning the upstream repository,
+verifying its contents and commit state, and maintaining the team's working
+copy. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The work spanned approximately four days of active effort.
+
+\subsection{Repository}
+
+The supplied system was cloned from
+\url{https://github.com/afafirfan/Milestone-1-} at commit \texttt{dd166bf}
+(``Initial commit'', 2026-09-08). No commits were made to the supplied tree
+during this milestone. Our own deliverables --- this report, the figure sources,
+the evidence transcripts and the counter-instrumentation script --- are
+maintained in the team repository described in Appendix~J, which will also carry
+the later milestones.
+
+% =====================================================================
+\section{Environment, Prerequisites and Clone}
+% =====================================================================
+
+\subsection{Why this section exists}
+
+\begin{infobox}[What this gives us]
+Every timing number later in this report is a property of \emph{this} toolchain
+on \emph{this} host. A QEMU version change alone would move the baseline.
+Recording the environment is therefore not boilerplate --- it is the control
+variable for Section~\ref{sec:baseline}.
+\end{infobox}
+
+\subsection{Installing the system tools}
+
+On a clean Ubuntu machine:
+
+\begin{lstlisting}
+sudo apt update
+sudo apt install -y git build-essential python3 python3-venv python3-pip \
+  gdb-multiarch qemu-system-misc gcc-riscv64-linux-gnu \
+  binutils-riscv64-unknown-elf
+\end{lstlisting}
+
+\subsection{Cloning the repository}
+
+\begin{lstlisting}
+cd ~
+git clone https://github.com/afafirfan/Milestone-1-.git
+cd Milestone-1-
+\end{lstlisting}
+
+\subsection{Verifying the toolchain}
+
+We verified that every required tool resolves and recorded its version, so the
+baseline can be reproduced or explained later:
+
+\begin{lstlisting}
+pwd
+git remote -v
+git log --oneline -1
+uname -a
+cat /etc/os-release | head -3
+git --version
+python3 --version
+which python
+qemu-system-riscv64 --version | head -1
+riscv64-unknown-elf-gcc --version | head -1
+riscv64-unknown-elf-objdump --version | head -1
+gdb-multiarch --version | head -1
+\end{lstlisting}
+
+\screenshot{1}{Repository identity and full toolchain verification. The clone
+resolves to \texttt{origin https://github.com/afafirfan/Milestone-1-.git} at
+commit \texttt{dd166bf}, and every tool reports a version --- no
+\texttt{command not found} appears anywhere in the output.}{0.88}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright}p{5.2cm} >{\raggedright\arraybackslash}p{8.2cm}}
+\toprule
+\rowcolor{softBlue}\textbf{Component} & \textbf{Version (verified)} \\
+\midrule
+Host OS            & Windows 10 Pro, build 19045 \\
+Virtualisation     & WSL2, kernel 6.18.33.2-microsoft-standard-WSL2 \\
+Guest distribution & Ubuntu 26.04.1 LTS \\
+git                & 2.53.0 \\
+Python             & 3.14.4 \\
+QEMU               & 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.2) \\
+RISC-V GCC         & 14.2.0 \\
+GNU objdump        & 2.45.50.20251209 \\
+gdb-multiarch      & 17.1 \\
+\bottomrule
+\end{tabular}
+\caption{Verified system toolchain. Source: Screenshot~\ref{ss:1}.}
+\end{table}
+
+\subsection{Script permissions and Python environment}
+
+A fresh clone does not mark the three shell scripts executable; invoking them
+fails with \texttt{Permission denied}. This is a genuine gap in the supplied
+instructions and is corrected first.
+
+\begin{lstlisting}
+chmod +x *.sh
+ls -l boot.sh boot-gdb.sh fetch-models.sh
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install scapy pytest coloredlogs
+pip show scapy pytest coloredlogs | grep -E '^(Name|Version)'
+\end{lstlisting}
+
+\screenshot{2}{Permissions corrected (all three scripts now show
+\texttt{-rwxr-xr-x}), Python dependencies confirmed, and the model checkpoints
+verified. The bottom of the capture shows the weight server starting.}{0.88}
+
+\begin{resultbox}[Ran successfully]
+All three scripts became executable. The Python environment resolved to
+\texttt{/home/sagar/Milestone-1-/.venv/bin/python}, with \textbf{scapy 2.7.0},
+\textbf{pytest 9.1.1} and \textbf{coloredlogs 15.0.1} installed.
+\end{resultbox}
+
+\begin{nextbox}
+The toolchain is proven but the system has not been exercised. Before anything
+can boot we need the model checkpoints present and byte-exact, and a weight
+server able to serve them --- otherwise a failed inference run would be
+ambiguous between a broken system and a missing file.
+\end{nextbox}
+
+% =====================================================================
+\section{Model Checkpoints and the Weight Server}
+% =====================================================================
+
+\subsection{Verifying the checkpoints}
+
+The guest holds no model data of its own; weights arrive over the network at
+run time. We verified the three checkpoints rather than re-downloading them:
+
+\begin{lstlisting}
+./fetch-models.sh --check
+ls -l server/models/
+\end{lstlisting}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c l r l}
+\toprule
+\rowcolor{softBlue}\textbf{ID} & \textbf{File} & \textbf{Size (bytes)} & \textbf{SHA-256 prefix} \\
+\midrule
+1 & \texttt{stories15M.bin}  & 60{,}816{,}028  & \texttt{cd590644d963867a} \\
+2 & \texttt{tokenizer.bin}   & 433{,}869       & \texttt{50a52ef822ee9e83} \\
+3 & \texttt{stories110M.bin} & 438{,}381{,}596 & \texttt{515267168726a1ed} \\
+\bottomrule
+\end{tabular}
+\caption{Model checkpoints. Sizes from \texttt{fetch-models.sh --check};
+digests from the weight server's load banner.}
+\label{tab:models}
+\end{table}
+
+\subsection{Starting the weight server}
+
+\begin{lstlisting}
+pkill -f qemu-system-riscv64 || true
+pkill -f server/server.py    || true
+python server/server.py
+\end{lstlisting}
+
+\screenshot{3}{Weight server running. All three checkpoints load with matching
+sizes, chunk counts and SHA-256 digests, and the server binds UDP port 9999. The
+later \texttt{META\_RESP} lines are live responses to guest fetch requests
+during the runs in Section~\ref{sec:single}.}{0.88}
+
+\begin{resultbox}[Ran successfully]
+The server reported \texttt{Server listening on 0.0.0.0:9999 (UDP)} and
+\texttt{LLM-RFTP Server Started}, with no errors and no port conflict. The three
+files loaded as 118{,}782, 848 and 856{,}215 chunks respectively.
+\end{resultbox}
+
+\begin{infobox}
+The digests printed here are the reference values for
+Section~\ref{sec:weightfetch}: when the guest independently computes SHA-256
+over what it received, the two must match. That turns ``the fetch completed''
+into ``the fetch was byte-exact''.
+\end{infobox}
+
+% =====================================================================
+\section{Booting the Prebuilt System}
+% =====================================================================
+
+The kernel is supplied prebuilt; there is no compilation step. The boot script
+starts QEMU with the \texttt{virt} machine, 256\,MB of guest RAM, a virtio block
+device holding the filesystem image, and an e1000 NIC on a user-mode network
+placed at 10.0.0.0/24 so the guest's compile-time address (10.0.0.2) and the
+weight server (10.0.0.1:9999) both fall inside the prefix the kernel's ingress
+filter accepts.
+
+\begin{lstlisting}
+./boot.sh                 # default SMP
+XV6_CPUS=1 ./boot.sh      # pinned to one CPU, used for all baselines
+\end{lstlisting}
+
+\begin{infobox}[Why the CPU count matters]
+\texttt{./boot.sh} starts three harts by default. A multi-CPU run is fine for
+proving the system works, but it makes timing non-comparable between runs.
+Every number in Section~\ref{sec:baseline} therefore comes from a
+\texttt{XV6\_CPUS=1} boot, and the absence of \texttt{hart 1 starting} /
+\texttt{hart 2 starting} in the transcript is the proof that the constraint held.
+\end{infobox}
+
+% =====================================================================
+\section{Single-Node Bring-Up}
+\label{sec:single}
+% =====================================================================
+
+\subsection{What we are trying to establish}
+
+\begin{infobox}[What this run yields]
+This is the first end-to-end exercise of the whole stack in one command. A
+successful run simultaneously proves: the kernel boots, the NIC and UDP path
+work, the LLM-RFTP client can fetch a 58\,MiB file, shared memory caching
+works, the threading layer works, and the transformer produces coherent text.
+It also produces the \textbf{function profile} that identifies the hot path for
+Figure~\ref{fig:F5}, and the \textbf{memory figures} for Figure~\ref{fig:F6}.
+\end{infobox}
+
+\begin{lstlisting}
+./boot.sh
+# at the xv6 prompt:
+llama -t 0 -n 32 -i "Once upon a time"
+\end{lstlisting}
+
+\noindent The flags select deterministic (greedy) generation with
+\texttt{-t 0}, 32 generation steps with \texttt{-n 32}, and the prompt with
+\texttt{-i}. Determinism is essential: it is what allows the single-node and
+ring outputs to be compared for equality later.
+
+\screenshot{9}{First single-node run. Weights and tokenizer are fetched from the
+server and cached in shared memory (IDs 0 and 1), three worker threads are
+created, and coherent text is generated.}{0.88}
+
+\screenshot{10}{Same run, performance section. Note
+\texttt{fetch\_model\_weights} at 90.73\% of total time, and the memory growth
+from 1.7\,MB to a 66.5\,MB peak.}{0.88}
+
+\begin{resultbox}[Ran successfully]
+Generated: \emph{``Once upon a time, there was a little girl named Lily. She
+loved to play outside in the sunshine. One day, she saw a big''}. The shell
+prompt returned normally. Every layer of the stack is therefore functional.
+\end{resultbox}
+
+\subsection{What the profile immediately tells us}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l r r l}
+\toprule
+\rowcolor{softBlue}\textbf{Function} & \textbf{Calls} & \textbf{Time \%} & \textbf{Reading} \\
+\midrule
+\texttt{fetch\_model\_weights} & 1     & 90.73\% & Cold-start cost, one-off \\
+\texttt{matmul}                & 1{,}376 & 6.76\%  & The real compute hot path \\
+\texttt{multihead\_attention}  & 192   & 0.07\%  & 6 layers $\times$ 32 tokens \\
+\texttt{rmsnorm}               & 416   & 0.06\%  & $2\times$ per layer $+$ final \\
+\texttt{forward}               & 32    & 0.48\%  & One per generation step \\
+\bottomrule
+\end{tabular}
+\caption{Extract from the first single-node profile (Screenshot~\ref{ss:10}).
+The call counts, not the percentages, are what Figure~\ref{fig:F5} is built
+from --- they are identical across every run.}
+\label{tab:profile}
+\end{table}
+
+\begin{infobox}[Arithmetic that validates the call counts]
+The 1{,}376 \texttt{matmul} calls are not arbitrary. Per token the model
+performs 7 projections per layer (Q, K, V, output, and the three FFN matrices)
+across 6 layers, plus one classifier matmul: $6\times7+1 = 43$. Over 32 tokens,
+$43\times32 = 1{,}376$ exactly. The profiler's count and the model geometry
+agree, which is what allows Figure~\ref{fig:F5} to be drawn with confidence.
+\end{infobox}
+
+\begin{nextbox}
+This run used three harts and a cold cache, so its timing cannot serve as a
+baseline. Two things must be separated before measurement: the one-off network
+fetch from steady-state inference, and multi-CPU scheduling noise from
+single-CPU behaviour. Both are addressed in Section~\ref{sec:baseline}. First,
+however, the fetch path itself must be proven byte-exact, not merely
+``completed''.
+\end{nextbox}
+
+% =====================================================================
+\section{The Weight-Fetch Path}
+\label{sec:weightfetch}
+% =====================================================================
+
+\begin{infobox}[What this run yields]
+\texttt{llama} tells us a fetch succeeded. It does not tell us the bytes are
+correct. \texttt{testftp} fetches both files and computes SHA-256 inside the
+guest, which we can compare against the digests the server printed at startup
+(Table~\ref{tab:models}). This converts a functional claim into an integrity
+claim, and it is the evidence behind the LLM-RFTP row of the architecture map.
+\end{infobox}
+
+\begin{lstlisting}
+./boot.sh
+# at the xv6 prompt:
+testftp
+\end{lstlisting}
+
+\screenshot{11}{Top half: \texttt{testftp} fetching both files with in-guest
+SHA-256 verification. Bottom half: the first multi-node ring bring-up discussed
+in Section~\ref{sec:ring}.}{0.88}
+
+\begin{resultbox}[Ran successfully --- byte-exact]
+\begin{tabular}{@{}l l l@{}}
+Tokenizer & 433{,}869 bytes & \texttt{50a52ef8\dots ece361} \\
+Weights   & 60{,}816{,}028 bytes & \texttt{cd590644\dots 81f49a} \\
+\end{tabular}\\[4pt]
+Both byte counts and both digests match the server's startup banner exactly. The
+transfer is verified end to end, not merely completed.
+\end{resultbox}
+
+% =====================================================================
+\section{Multi-Node Ring Bring-Up}
+\label{sec:ring}
+% =====================================================================
+
+\subsection{What the simulator does}
+
+\begin{lstlisting}
+pkill -f qemu-system-riscv64 || true
+python server/distinf_sim.py --workers 2 --model 1 --steps 32 \
+       --prompt "Once upon a time"
+\end{lstlisting}
+
+The simulator stages one prebuilt image per node, starts its own multicast
+switch with a weight server attached to that virtual segment, boots all nodes,
+and drives the master. Because it provides its own server on a separate segment,
+it does not conflict with the host-side server from Section~4.
+
+\begin{infobox}[What this run yields]
+Three things that nothing else can provide: (i)~proof that discovery,
+capability probing, layer assignment and shard residency all work; (ii)~the
+\textbf{layer split} and \textbf{per-token latency decomposition} that
+Figure~\ref{fig:F4} and Figure~\ref{fig:F7} are built from; and (iii)~a
+correctness check --- the ring's generated text must equal the single-node text
+token for token, or sharding has changed the computation.
+\end{infobox}
+
+\begin{resultbox}[Ran successfully]
+Both workers registered in 0.6\,s, layers were assigned as w1~[0,3) and
+w2~[3,6), both shards became resident, the ring finished 2/2 and the run
+reported \texttt{PASS}. RPC drop counters were all zero: malformed~0,
+rate-limited~0, bad-prog~0, unknown-proc~0. The generated text matched the
+single-node output exactly (the simulator prints it with token boundaries
+visible, e.g.\ ``L~ily'' for ``Lily'').
+\end{resultbox}
+
+\begin{limitbox}[Not a baseline]
+This bring-up used the default CPU count and reported 0.4\,tok/s with
+1{,}738{,}836\,\textmu s of network time per token. The \texttt{--smp 1}
+baseline in Section~\ref{sec:baseline} reports 211{,}157\,\textmu s for the same
+topology. The two must never be compared; only the \texttt{--smp 1} figures are
+used as measurements.
+\end{limitbox}
+
+% =====================================================================
+\section{Regression Suites}
+% =====================================================================
+
+\begin{infobox}[What these runs yield]
+The suites are the supplied system's own definition of correct behaviour.
+Running them establishes that the machine we are measuring is not subtly broken,
+and the \emph{names} of the kernel test cases are themselves evidence for
+Section~\ref{sec:upstream}: they enumerate the hardening features added on top
+of upstream xv6.
+\end{infobox}
+
+\begin{lstlisting}
+pytest server/kernel_regression_test.py      -v --noconftest
+pytest server/weightfetch_regression_test.py -v --noconftest
+pytest server/distinf_regression_test.py     -v --noconftest
+\end{lstlisting}
+
+\screenshot{12}{Kernel regression (14 passed) and distributed regression
+(2 passed, 6 skipped).}{0.88}
+
+\screenshot{13}{Weight-fetch regression (4 passed), followed by the kernel
+static inspection of Section~\ref{sec:kernel}.}{0.88}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l c c >{\raggedright\arraybackslash}p{6.6cm}}
+\toprule
+\rowcolor{softBlue}\textbf{Suite} & \textbf{Result} & \textbf{Wall time} & \textbf{What it exercises} \\
+\midrule
+kernel      & \textcolor{okGreen}{\textbf{14 passed}} & 112.26\,s &
+thread stacks, stack canary (incl.\ per-exec freshness), address-space and CPU
+resource limits, capability limits, \texttt{getentropy}, W\^{}X rejection,
+identity privileges, stack ASLR, clean \texttt{usertests} \\
+\addlinespace
+weightfetch & \textcolor{okGreen}{\textbf{4 passed}}  & 28.11\,s &
+byte-exact aligned and unaligned range fetches, rate-limiting of undeclared
+flows, worker survival with no master \\
+\addlinespace
+distinf     & \textcolor{okGreen}{\textbf{2 passed}}, 6 skipped & 232.64\,s &
+ring generation, ring/single-node output equality; the skips are long-running
+adversarial cases gated behind an environment variable \\
+\bottomrule
+\end{tabular}
+\caption{Regression results. All 20 executed tests passed; no failures.}
+\end{table}
+
+\begin{resultbox}[Ran successfully]
+20 of 20 executed tests passed. The 6 skips are expected and are gated by
+design, not failures. Notably \texttt{test\_matches\_single\_node} passing is an
+independent confirmation of the equality we observed by eye in
+Section~\ref{sec:ring}.
+\end{resultbox}
+
+\begin{nextbox}
+Behaviour is now verified but the system is still a black box structurally. The
+architecture map requires entry points located to file and line, and two kernel
+rows located by symbol address. That requires static inspection of the kernel
+binary and a live trace through the syscall path.
+\end{nextbox}
+
+% =====================================================================
+\section{Kernel Inspection: Static and Live}
+\label{sec:kernel}
+% =====================================================================
+
+\subsection{Static inspection}
+
+\begin{lstlisting}
+cd xv6-riscv
+riscv64-unknown-elf-nm kernel/kernel | grep -E ' [tT] ' > ../evidence/D_kernel_text_symbols.txt
+wc -l ../evidence/D_kernel_text_symbols.txt
+riscv64-unknown-elf-nm kernel/kernel | grep -E ' (net_rx|__stack_chk_fail|...)$'
+riscv64-unknown-elf-objdump -d --disassemble=sys_exec kernel/kernel | head -40
+grep -c '^#define SYS_' kernel/syscall.h
+\end{lstlisting}
+
+\screenshot{14}{Full \texttt{sys\_exec} disassembly and the system call count
+(59), followed by the debugger boot used below.}{0.88}
+
+\begin{resultbox}[Ran successfully]
+The binary retains \textbf{263} text symbols; all 15 hardening and counter
+symbols we searched for resolved; \texttt{sys\_exec} disassembled to real RISC-V
+instructions; and \texttt{kernel/syscall.h} declares \textbf{59} system calls.
+\end{resultbox}
+
+\begin{infobox}[A finding hidden in the prologue]
+At \texttt{0x80005840}--\texttt{0x8000584a}, before any argument handling,
+\texttt{sys\_exec} loads \texttt{\_\_stack\_chk\_guard} and spills it into its
+frame. Stack-canary hardening is therefore \emph{compiled into syscall entry
+points}, not merely declared in a header. This is direct evidence for row 8 of
+the architecture map, obtained without any source code for the kernel.
+\end{infobox}
+
+\subsection{Live debugger trace}
+
+\begin{lstlisting}
+# terminal 1
+./boot-gdb.sh
+# terminal 2
+gdb-multiarch xv6-riscv/kernel/kernel
+  (gdb) target remote localhost:26000
+  (gdb) break sys_exec
+  (gdb) continue
+  # run any program at the xv6 prompt, e.g. ls
+  (gdb) backtrace
+  (gdb) info registers a0 a1 a2
+  (gdb) x/i $pc
+  (gdb) stepi
+\end{lstlisting}
+
+\screenshot{4}{Attaching the debugger and breaking on \texttt{sys\_exec}. The
+backtrace recovers the full trap path. (The initial error in this capture is a
+mistyped filename, corrected in place with GDB's \texttt{file} command --- the
+symbol table must be loaded or \texttt{break sys\_exec} cannot resolve.)}{0.88}
+
+\screenshot{5}{Registers, the instruction at the breakpoint, and a single-step
+into \texttt{argaddr}.}{0.88}
+
+\begin{resultbox}[Ran successfully]
+Backtrace recovered: \texttt{sys\_exec} $\rightarrow$ \texttt{syscall}
+$\rightarrow$ \texttt{usertrap}, with frame~3 at \texttt{0x3ffffff124} inside
+the trampoline page at the top of the address space.
+\end{resultbox}
+
+\begin{infobox}[Static and dynamic evidence agree]
+GDB placed the breakpoint at \texttt{0x80005856} (\texttt{sys\_exec+30}) rather
+than the entry \texttt{0x80005838}, because it skips the function prologue ---
+precisely the canary setup identified above. That address is exactly the
+\texttt{jal argaddr} instruction visible in the disassembly, and a single
+\texttt{stepi} landed in \texttt{argaddr} at \texttt{0x8000142c}, matching the
+branch target. Register \texttt{a0 = 1} corresponds to the \texttt{li a0,1}
+immediately preceding the call, i.e.\ ``fetch syscall argument~1''. Two
+independent methods describe the same instruction stream.
+\end{infobox}
+
+\subsection{What the guest filesystem reveals}
+
+\screenshot{15}{The full \texttt{ls} listing inside the booted guest.}{0.80}
+
+\begin{infobox}
+This listing is evidence for Section~\ref{sec:upstream}: alongside the stock
+xv6 programs it contains \texttt{llama}, \texttt{distinf}, \texttt{shardspike},
+\texttt{testftp}, \texttt{rpc\_test}, \texttt{xdr\_test}, \texttt{nettest},
+\texttt{netecho}, \texttt{testperf}, \texttt{testshm}, \texttt{threadtest},
+\texttt{threadstack}, \texttt{canarytest}, \texttt{wxtest}, \texttt{wxbad},
+\texttt{aslrtest}, \texttt{rlimittest}, \texttt{randtest}, \texttt{idtest},
+\texttt{cowtest}, \texttt{schedtest} and \texttt{timeout\_test} --- the user-space
+counterpart of the 38 added system calls.
+\end{infobox}
+
+% =====================================================================
+\section{Warm-Up: Binary Reverse Engineering}
+% =====================================================================
+
+\subsection{Task breakdown}
+
+The warm-up asks three questions about an opaque binary: which functions are
+reachable from \texttt{compute}, which function is recursive, and which function
+has two distinct callers. We answered all three from the instruction stream
+alone, without any source.
+
+\begin{lstlisting}
+cd warmup
+riscv64-unknown-elf-nm build/challenge | grep -E ' [tT] '
+
+for f in compute foo bar helper fib; do
+    echo "========== $f =========="
+    riscv64-unknown-elf-objdump -d --disassemble=$f build/challenge \
+      | grep -E '<.*>:|jal|call'
+done
+\end{lstlisting}
+
+\screenshot{16}{Symbol listing and the per-function disassembly loop that
+recovers every call edge, followed by the two completeness checks.}{0.88}
+
+\begin{infobox}[Why these specific commands are necessary]
+\textbf{\texttt{nm}} bounds the problem: it tells us the binary contains six
+functions, so any graph with more or fewer nodes is wrong.
+\textbf{\texttt{objdump --disassemble=\$f}} restricted to one function at a time
+guarantees each \texttt{jal} is attributed to the correct caller --- a whole-file
+disassembly would lose that attribution. \textbf{Filtering on \texttt{jal}} works
+because on RISC-V a direct call compiles to jump-and-link, and \texttt{objdump}
+resolves the target to a symbol name, so every matched line \emph{is} one
+directed edge with both endpoints named.
+\end{infobox}
+
+\subsection{Completeness checks}
+
+Two further commands were run so the graph can be claimed complete rather than
+merely plausible:
+
+\begin{lstlisting}
+riscv64-unknown-elf-objdump -d --disassemble=_start warmup/build/challenge \
+  | grep -E '<.*>:|jal'
+riscv64-unknown-elf-objdump -d warmup/build/challenge \
+  | grep -E '\sj\s+[0-9a-f]+ <(compute|foo|bar|helper|fib)>$'
+\end{lstlisting}
+
+\begin{resultbox}[Ran successfully]
+The first confirms \texttt{\_start} calls \texttt{compute} at \texttt{0x10246}
+and nothing else. The second returned \textbf{no matches}, proving there are no
+tail calls implemented as plain jumps that the \texttt{jal} filter would have
+missed. The \texttt{jal} pattern also matches \texttt{jalr}, the indirect form,
+and none appeared --- so there are no hidden indirect edges either.
+\end{resultbox}
+
+\begin{infobox}[Handling the three non-function symbols]
+\texttt{nm} also reported \texttt{\_\_DATA\_BEGIN\_\_},
+\texttt{\_\_SDATA\_BEGIN\_\_} and \texttt{\_edata}. All three resolve to the
+same address, \texttt{0x1125c}, which lies past the end of the code. They are
+linker-defined address markers, not callable functions, and are correctly
+excluded from the graph.
+\end{infobox}
+
+\begin{figure}[H]\centering
+\safeimage{figures/F0_warmup.png}{0.62}
+\caption{Call graph of \texttt{warmup/build/challenge}, recovered from
+\texttt{jal} instructions. Edge labels give the address of the calling
+instruction.}
+\label{fig:F0}
+\end{figure}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l l >{\raggedright\arraybackslash}p{6.4cm}}
+\toprule
+\rowcolor{softBlue}\textbf{Caller} & \textbf{Address} & \textbf{Callees (instruction address)} \\
+\midrule
+\texttt{\_start}  & \texttt{0x1023c} & \texttt{compute} (\texttt{0x10246}) \\
+\texttt{compute}  & \texttt{0x101ea} & \texttt{foo} (\texttt{0x101fe}), \texttt{bar} (\texttt{0x1021a}) \\
+\texttt{foo}      & \texttt{0x10160} & \texttt{helper} (\texttt{0x10174}), \texttt{fib} (\texttt{0x1018e}) \\
+\texttt{bar}      & \texttt{0x101a6} & \texttt{foo} (\texttt{0x101c4}), \texttt{foo} (\texttt{0x101d2}) \\
+\texttt{helper}   & \texttt{0x1013e} & none --- leaf \\
+\texttt{fib}      & \texttt{0x100e8} & \texttt{fib} (\texttt{0x10116}), \texttt{fib} (\texttt{0x10128}) \\
+\bottomrule
+\end{tabular}
+\caption{Every call edge with the address of the \texttt{jal} that produces it.}
+\end{table}
+
+\begin{resultbox}[Required facts, answered]
+\textbf{Reachable from \texttt{compute}:} \texttt{foo}, \texttt{bar} (direct),
+\texttt{helper}, \texttt{fib} (via \texttt{foo}).\quad
+\textbf{Recursive:} \texttt{fib} --- two \texttt{jal} instructions target its own
+entry, the shape of the naive two-branch Fibonacci recurrence.\quad
+\textbf{Two distinct callers:} \texttt{foo} --- once from \texttt{compute}, twice
+from \texttt{bar}.
+\end{resultbox}
+
+% =====================================================================
+\section{Runbook}
+% =====================================================================
+
+This section is the consolidated reproduction procedure. It assumes nothing
+beyond a clean Ubuntu machine and includes the two corrections we had to make to
+the supplied instructions.
+
+\subsection{From nothing to a generating system}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c >{\raggedright}p{5.0cm} >{\raggedright\arraybackslash}p{7.2cm}}
+\toprule
+\rowcolor{softBlue}\textbf{\#} & \textbf{Step} & \textbf{Expected outcome} \\
+\midrule
+1 & \texttt{apt install} prerequisites & every tool resolves \\
+2 & \texttt{git clone}, \texttt{cd Milestone-1-} & commit \texttt{dd166bf} \\
+3 & \textbf{\texttt{chmod +x *.sh}} & \texttt{-rwxr-xr-x} on all three scripts \\
+4 & \texttt{python3 -m venv .venv}, activate, \texttt{pip install} & scapy, pytest, coloredlogs \\
+5 & \texttt{./fetch-models.sh --check} & 3 checkpoints, byte-exact \\
+6 & \texttt{python server/server.py} & listening on UDP 9999 \\
+7 & \texttt{XV6\_CPUS=1 ./boot.sh} & \texttt{init: starting sh}, no hart 1/2 lines \\
+8 & \texttt{llama -t 0 -n 32 -i "..."} & coherent text + profile \\
+9 & \texttt{testftp} & two PASS lines, digests match \\
+10 & \texttt{distinf\_sim.py --smp 1} & \texttt{final ring N/N}, \texttt{result PASS} \\
+11 & three \texttt{pytest} suites & 14 / 4 / 2+6 skipped \\
+\bottomrule
+\end{tabular}
+\caption{Clean-checkout runbook. Step 3 is absent from the supplied
+instructions; without it every boot script fails with \texttt{Permission
+denied}.}
+\end{table}
+
+\begin{limitbox}[Two corrections a newcomer will otherwise hit]
+\textbf{(1)}~Script permissions, as above. \textbf{(2)}~The virtual environment
+must be activated in \emph{every} terminal that runs \texttt{python} or
+\texttt{pytest}; a terminal that omits it resolves the system interpreter and
+fails to import \texttt{scapy}. A third, subtler trap: \texttt{script} only
+flushes its transcript to disk when the recorded shell exits, so an evidence
+file can appear empty while the session is still open (see
+Section~\ref{sec:counters}).
+\end{limitbox}
+
+\subsection{Counter instrumentation}
+\label{sec:runbook-icount}
+
+Obtaining the milestone's primary metric required an addition to the runbook,
+derived in Section~\ref{sec:counters}. No supplied file is modified:
+
+\begin{lstlisting}
+sed 's/-gdb tcp::26000 -S/-icount shift=0 -gdb tcp::26000 -S/' \
+    boot-gdb.sh > boot-gdb-icount.sh
+chmod +x boot-gdb-icount.sh
+grep -n "icount" boot-gdb-icount.sh
+\end{lstlisting}
+
+% =====================================================================
+\section{Architecture Map}
+\label{sec:arch}
+% =====================================================================
+
+\subsection{How the eight subsystems were located}
+
+The subsystems are not documented as a list anywhere in the repository; we
+derived them. The method had four stages, and each stage is reproducible:
+
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item \textbf{Observe the runtime.} The single-node and ring runs name their own
+      phases --- fetch, cache, register, assign layers, shard resident, generate
+      --- which partitions the system into transport, discovery, sharding and
+      compute.
+\item \textbf{Read the protocol headers.} \texttt{user/rpc.h} and
+      \texttt{user/distinf.h} declare the procedure set and payload structures,
+      which separates the RPC layer from the XDR layer from the inference
+      payloads.
+\item \textbf{Locate definitions precisely.} A small shell helper extracts the
+      defining line of each entry point, so the map cites definitions rather
+      than prototypes:
+\begin{lstlisting}
+fdef() { grep -nE "^[A-Za-z].*[ *]($2)\(|^($2)\(" "$1"; }
+fdef user/rpc.c        'rpc_call|rpc_recv'
+fdef user/xdr.c        'xdrmem_create'
+fdef user/discovery.c  'discovery_register|discovery_handle_call'
+fdef user/distinf.c    'main'
+fdef user/shard.c      'shard_load|shard_forward'
+fdef user/llama_core.c 'forward|llama_block'
+fdef user/ftpclient.c  'fetch_model_weights|llm_fetch_file'
+\end{lstlisting}
+\item \textbf{Fall back to symbols for the kernel.} \texttt{ls kernel/*.c}
+      returns zero files: the repository ships kernel headers, assembly, a
+      linker script and a prebuilt binary, but no kernel C sources. Kernel rows
+      are therefore cited by symbol address from
+      \texttt{riscv64-unknown-elf-nm}, which is why the milestone asks for
+      addresses rather than \texttt{file:line} for those two rows.
+\end{enumerate}
+
+\screenshot{31}{Output of the \texttt{fdef} helper --- every user-space entry
+point resolved to its defining line.}{0.88}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.3}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{2.1cm} >{\raggedright}p{2.9cm} >{\raggedright}p{3.6cm} >{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\rowcolor{softBlue}\textbf{Subsystem} & \textbf{Responsibility} & \textbf{Entry point} & \textbf{Location / standard} \\
+\midrule
+1. Network stack & Receive path for inbound frames & \texttt{net\_rx} &
+\texttt{0x800099c6} (kernel symbol) \\
+\addlinespace
+2. RPC & ONC RPC call and receive over UDP & \texttt{rpc\_call} / \texttt{rpc\_recv} &
+\texttt{user/rpc.c:487} / \texttt{:450}\newline RFC 5531 \\
+\addlinespace
+3. XDR & External data representation & \texttt{xdrmem\_create} &
+\texttt{user/xdr.c:143}\newline RFC 4506 \\
+\addlinespace
+4. Discovery & Registration and soft-state lifecycle &
+\texttt{discovery\_register} / \texttt{discovery\_handle\_call} &
+\texttt{user/discovery.c:288} / \texttt{:699}\newline RFC 2205 model, HMAC RFC 2104 \\
+\addlinespace
+5. Ring driver & Layer assignment, shard residency, traversal &
+\texttt{main}; \texttt{shard\_load}; \texttt{shard\_forward} &
+\texttt{user/distinf.c:1551};\newline \texttt{user/shard.c:103}, \texttt{:190} \\
+\addlinespace
+6. Transformer & Forward pass and per-layer block &
+\texttt{forward} / \texttt{llama\_block} &
+\texttt{user/llama\_core.c:742} / \texttt{:653} \\
+\addlinespace
+7. Weight fetch & Model and generic file retrieval &
+\texttt{fetch\_model\_weights} / \texttt{llm\_fetch\_file} &
+\texttt{user/ftpclient.c:716} / \texttt{:691}\newline LLM-RFTP over UDP \\
+\addlinespace
+8. Kernel hardening & Canaries, capabilities, rlimits, entropy, W\^{}X &
+multiple (see below) &
+kernel symbols;\newline POSIX.1-2017, POSIX.1e-style, POSIX.1-2024 \\
+\bottomrule
+\end{tabular}
+\caption{Architecture map. All user-space line numbers confirmed against the
+working tree at commit \texttt{dd166bf}.}
+\label{tab:arch}
+\end{table}
+
+\subsection{Kernel hardening symbols}
+
+\begin{table}[H]\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l l @{\hskip 1.2cm} l l}
+\toprule
+\rowcolor{softBlue}\textbf{Address} & \textbf{Symbol} & \textbf{Address} & \textbf{Symbol} \\
+\midrule
+\texttt{0x80001e80} & \texttt{\_\_stack\_chk\_fail}  & \texttt{0x80001ad8} & \texttt{sys\_capdrop} \\
+\texttt{0x8000cbb0} & \texttt{\_\_stack\_chk\_guard} & \texttt{0x80001ac0} & \texttt{sys\_capget} \\
+\texttt{0x800069d6} & \texttt{capable}               & \texttt{0x80005838} & \texttt{sys\_exec} \\
+\texttt{0x80004884} & \texttt{flags2perm}            & \texttt{0x80001b46} & \texttt{sys\_getentropy} \\
+\texttt{0x8000489e} & \texttt{kexec}                 & \texttt{0x80001a44} & \texttt{sys\_getrlimit} \\
+\texttt{0x80001f3c} & \texttt{rand64}                & \texttt{0x80001982} & \texttt{sys\_setrlimit} \\
+\texttt{0x80001506} & \texttt{sys\_rdcycle}          & \texttt{0x80001526} & \texttt{sys\_rdinstret} \\
+\bottomrule
+\end{tabular}
+\caption{Hardening and counter symbols. The binary retains 263 text symbols in
+total (Screenshot~\ref{ss:13}).}
+\end{table}
+
+\subsection{Supplied syscall dependency diagram}
+
+The repository ships \texttt{syscall\_dependency\_diagram.md}, which traces
+\texttt{read()} and \texttt{write()} down through \texttt{sys\_read} /
+\texttt{sys\_write}, the argument helpers (\texttt{argraw}, \texttt{argint},
+\texttt{argaddr}, \texttt{argfd}), the file layer
+(\texttt{fileread}/\texttt{filewrite}), the pipe layer, and into the VM layer
+(\texttt{copyin}/\texttt{copyout}, \texttt{walkaddr}, \texttt{walk},
+\texttt{vmfault}).
+
+\begin{infobox}[Why this corroborates our live trace]
+The supplied diagram shows \texttt{sys\_read} calling \texttt{argaddr} and
+\texttt{argint} to unpack its arguments. Our independent GDB trace of a
+different syscall, \texttt{sys\_exec}, stepped into \texttt{argaddr} at exactly
+the same layer of the call structure. The documented static structure and our
+observed dynamic behaviour agree, which raises confidence in both.
+\end{infobox}
+
+% =====================================================================
+\section{Figures}
+% =====================================================================
+
+All seven figures are authored as Mermaid sources (kept in
+\texttt{figures\_src/} in the team repository, so they are diffable and
+regenerable) and rendered to images for inclusion here.
+
+\begin{figure}[H]\centering
+\safeimage{figures/F1_topology.png}{0.98}
+\caption{\textbf{F1 --- System topology.} A host-side weight server feeds model
+and shard weights over UDP~9999 to a master xv6 node and up to
+\texttt{MAX\_WORKERS}~=~16 workers. The master assigns layer ranges by RPC;
+activations traverse the worker ring and return to the master for the classifier
+step. Measured splits: w1~[0,3)~/~w2~[3,6) for two workers;
+w1~[0,2)~/~w2~[2,4)~/~w3~[4,6) for three.}
+\label{fig:F1}
+\end{figure}
+
+\begin{figure}[H]\centering
+\safeimage{figures/F2_packet.png}{0.98}
+\caption{\textbf{F2 --- Wire layout of a \texttt{PROC\_INFER\_REQ} hop.} Envelope
+per RFC 5531 \S9; encoding per RFC 4506. Program number \texttt{0x20000001} lies
+in the locally-administered block of RFC 5531 \S8.3. The auth flavour is
+\texttt{AUTH\_NONE} because PSK authentication happens at the application layer
+in \texttt{PROC\_AUTH\_HELLO} (\texttt{rpc.h:92--95}). The seven-word header is
+\texttt{infer\_hop\_t}. At dim~=~768 a hop is 3{,}100 bytes: inside
+\texttt{RPC\_PAYLOAD\_MAX} (4096) but deliberately above the 1500-byte MTU, so
+every hop exercises IP reassembly.}
+\label{fig:F2}
+\end{figure}
+
+\noindent\textbf{Note on F2.} The diagram shows logical field order. The
+\texttt{opaque\_auth\_t} struct reserves up to \texttt{OPAQUE\_AUTH\_BODY\_MAX}
+= 400 bytes (\texttt{rpc.h:103}), but with \texttt{AUTH\_NONE} the encoded
+\texttt{body\_len} is 0, so no body bytes reach the wire.
+
+\begin{figure}[H]\centering
+\safeimage{figures/F3_lifecycle.png}{0.95}
+\caption{\textbf{F3 --- Worker lifecycle as implemented}, with soft-state expiry
+on the RFC 2205 model. Tick length is fixed by \texttt{TICK\_HZ}~=~10
+(\texttt{user/rpc.h:33}), so one tick is 100\,ms.}
+\label{fig:F3}
+\end{figure}
+
+\subsection{Why the supplied state diagram does not match the code}
+
+\begin{figure}[H]\centering
+\safeimage{figures/statediagram.png}{0.70}
+\caption{The supplied \texttt{diagrams/statediagram.png}, reproduced for
+comparison with Figure~\ref{fig:F3}.}
+\label{fig:supplied}
+\end{figure}
+
+The supplied diagram routes \textbf{worker pending} back to \textbf{unregistered
+worker} on \emph{timeout}, freeing the registry slot. The implementation does
+not do this. \texttt{discovery\_expire\_workers()}
+(\texttt{user/discovery.c:768--782}) skips only entries whose
+\texttt{worker\_id} is zero or whose state is already \texttt{WORKER\_EXPIRED};
+every other entry, PENDING included, is aged through SUSPECTED and then EXPIRED
+exactly as an ACTIVE worker would be. A worker that registers but never
+completes its capability probe therefore occupies a slot for the full 800 ticks
+(\textasciitilde80\,s) rather than being released at the first timeout.
+
+The divergence is acknowledged in the code itself: the comment at
+\texttt{user/discovery.c:777--782} describes it as a known departure from the
+maintainer's lifecycle diagram and states it is documented as a follow-up in
+\texttt{README.md}. No such follow-up exists --- see Observation~8.
+
+A second gap sits immediately adjacent. The capability-claim timeout is marked
+outstanding twice, as a missing constant (\texttt{user/discovery.h:22}) and as
+missing handler logic (\texttt{user/discovery.c:794}). The probe stage therefore
+has no deadline of its own and depends entirely on the heartbeat ageing path
+above --- which is precisely the path the supplied diagram says should not apply
+to it.
+
+\begin{figure}[H]\centering
+\safeimage{figures/F4_sequence.png}{0.98}
+\caption{\textbf{F4 --- One token through the ring.} Procedure numbers are those
+of \texttt{rpc\_proc\_t} (\texttt{user/rpc.h:39--50}). Setup occurs once; the
+generation block repeats for each of the 32 steps. Timing is the measured
+average over 32 tokens from the \texttt{--smp 1} two-worker baseline, and the
+compute component is accumulated in the \texttt{compute\_us} field of
+\texttt{infer\_hop\_t} as the activation traverses the ring.}
+\label{fig:F4}
+\end{figure}
+
+\begin{figure}[H]\centering
+\safeimage{figures/F5_hotpath.png}{0.80}
+\caption{\textbf{F5 --- Transformer inference hot path} for stories15M (6 layers,
+dim 768). Call counts are from the in-guest profiler on the single-node one-CPU
+baseline and are identical across every run.}
+\label{fig:F5}
+\end{figure}
+
+\begin{figure}[H]\centering
+\safeimage{figures/F6_memory.png}{0.98}
+\caption{\textbf{F6 --- Guest address space and measured footprint.}
+\texttt{PGSIZE} is 4096 (\texttt{kernel/riscv.h:402}); \texttt{MAXVA} is one bit
+below the Sv39 maximum (\texttt{kernel/riscv.h:430}), giving
+\texttt{0x4000000000}. The three reserved top pages are fixed by
+\texttt{kernel/memlayout.h}. The \texttt{a1} value shown was captured in our
+live \texttt{sys\_exec} trace and lies just below \texttt{USYSCALL}.}
+\label{fig:F6}
+\end{figure}
+
+\begin{figure}[H]\centering
+\safeimage{figures/F7a_throughput.png}{0.82}\\[10pt]
+\safeimage{figures/F7b_latency.png}{0.82}
+\caption{\textbf{F7 --- Baseline measurements.} Top: throughput by topology.
+Bottom: per-token latency decomposed into compute and network. Analysis in
+Section~\ref{sec:baseline}.}
+\label{fig:F7}
+\end{figure}
+
+\begin{infobox}[What the figure set as a whole conveys]
+Read in order, F1--F7 answer a single question --- \emph{where does a token's
+time go, and why?} F1 gives the physical arrangement, F2 shows what actually
+crosses the wire and why it exceeds one MTU, F3 explains when a node is
+considered alive, F4 puts F1--F3 on a timeline for one token, F5 opens up the
+compute half of that timeline, F6 shows what all of it costs in memory, and F7
+quantifies the outcome. The conclusion they support jointly is that per-hop
+transport, not arithmetic, dominates this system at this model size.
+\end{infobox}
+
+% =====================================================================
+\section{Difference From Upstream xv6}
+\label{sec:upstream}
+% =====================================================================
+
+\subsection{System call count}
+
+\begin{center}
+\statcard{21}{stock xv6-riscv}\hfill
+\statcard{59}{this kernel}\hfill
+\statcard{38}{added}
+\end{center}
+\vspace{8pt}
+
+\begin{lstlisting}
+grep -c '^#define SYS_' kernel/syscall.h     # -> 59
+\end{lstlisting}
+
+\subsection{Added system calls}
+
+\begin{limitbox}[Basis for the purpose column]
+Entries marked $\star$ are described from the call name together with the
+headers present in the tree. Because the repository ships no kernel C sources,
+these could not be corroborated against an implementation, and we mark them
+rather than presenting them as verified. Unmarked entries are corroborated by a
+header or source file named in the row.
+\end{limitbox}
+
+\begin{longtable}{r >{\ttfamily}l >{\raggedright\arraybackslash}p{8.2cm}}
+\toprule
+\rowcolor{softBlue}\textbf{\#} & \textnormal{\textbf{Name}} & \textbf{Purpose} \\
+\midrule
+\endhead
+22 & SYS\_trace        & $\star$ Enable per-process system call tracing \\
+23 & SYS\_interpose    & $\star$ Install an interposition hook on syscall dispatch \\
+24 & SYS\_sigalarm     & $\star$ Register a periodic alarm handler \\
+25 & SYS\_sigreturn    & $\star$ Return from an alarm handler, restoring the trap frame \\
+26 & SYS\_symlink      & $\star$ Create a symbolic link \\
+27 & SYS\_mmap         & $\star$ Map a file or anonymous region into the address space \\
+28 & SYS\_munmap       & $\star$ Unmap a previously mapped region \\
+29 & SYS\_bind         & Bind a UDP port for receiving datagrams (\texttt{kernel/net.h}) \\
+30 & SYS\_unbind       & Release a bound UDP port \\
+31 & SYS\_send         & Transmit a UDP datagram \\
+32 & SYS\_recv         & Receive a UDP datagram \\
+33 & SYS\_pgpte        & $\star$ Return the page-table entry for a user address \\
+34 & SYS\_kpgtbl       & $\star$ Inspect kernel page-table mappings \\
+35 & SYS\_shmget       & Obtain a shared memory segment (\texttt{kernel/shm.h}) \\
+36 & SYS\_shmat        & Attach a shared memory segment \\
+37 & SYS\_shmdt        & Detach a shared memory segment \\
+38 & SYS\_shmctl       & Control or query a shared memory segment \\
+39 & SYS\_rdcycle      & Read the RISC-V \texttt{cycle} counter (\texttt{user/user.h:39}) \\
+40 & SYS\_rdtime       & Read the RISC-V \texttt{time} counter (\texttt{user/user.h:40}) \\
+41 & SYS\_rdinstret    & Read the RISC-V \texttt{instret} counter (\texttt{user/user.h:41}) \\
+42 & SYS\_getramused   & Report RAM usage; consumed by the profiler \\
+43 & SYS\_setrlimit    & Set a resource limit (\texttt{kernel/rlimit.h}; POSIX.1-2017) \\
+44 & SYS\_getrlimit    & Query a resource limit \\
+45 & SYS\_capget       & Query the capability set (\texttt{kernel/capability.h}) \\
+46 & SYS\_capdrop      & Irrevocably drop capabilities \\
+47 & SYS\_getentropy   & Obtain entropy (\texttt{kernel/random.h}; POSIX.1-2024) \\
+48 & SYS\_getuid       & $\star$ Return the real user ID \\
+49 & SYS\_geteuid      & $\star$ Return the effective user ID \\
+50 & SYS\_setuid       & $\star$ Set the real user ID \\
+51 & SYS\_seteuid      & $\star$ Set the effective user ID \\
+52 & SYS\_recvtimeo    & Receive with timeout; used by \texttt{\_udp\_recv} (\texttt{user/rpc.c:463}) \\
+53 & SYS\_ip           & $\star$ Return the node's configured IP address \\
+54 & SYS\_thread\_create & Create a thread sharing the parent's address space \\
+55 & SYS\_thread\_join   & $\star$ Wait for a thread to terminate \\
+56 & SYS\_thread\_exit   & $\star$ Terminate the calling thread \\
+57 & SYS\_yield          & $\star$ Yield the CPU voluntarily \\
+58 & SYS\_setpriority    & $\star$ Adjust scheduling priority \\
+59 & SYS\_udp\_bulk      & $\star$ Bulk UDP path, used by weight fetch \\
+\bottomrule
+\caption{The 38 system calls added relative to stock xv6.}
+\end{longtable}
+
+\subsection{Added files by category}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\raggedright}p{3.4cm} >{\raggedright\arraybackslash}p{11.2cm}}
+\toprule
+\rowcolor{softBlue}\textbf{Category} & \textbf{Files} \\
+\midrule
+Networking & \texttt{rpc.c/.h}, \texttt{xdr.c/.h}, \texttt{ftpclient.c/.h},
+\texttt{kernel/net.h}, \texttt{kernel/e1000\_dev.h} \\
+\addlinespace
+Distributed inference & \texttt{distinf.c/.h}, \texttt{discovery.c/.h},
+\texttt{shard.c/.h} \\
+\addlinespace
+Model computation & \texttt{llama.c}, \texttt{llama\_core.c/.h},
+\texttt{xmath.c/.h} \\
+\addlinespace
+Hardening / security & \texttt{kernel/random.h}, \texttt{kernel/rlimit.h},
+\texttt{kernel/capability.h}, stack-canary support
+(\texttt{\_\_stack\_chk\_guard}, \texttt{\_\_stack\_chk\_fail}), W\^{}X
+enforcement (\texttt{flags2perm}), identity support \\
+\addlinespace
+Measurement & \texttt{perf.c/.h}, \texttt{testperf.c}, and the
+\texttt{rdcycle}~/~\texttt{rdtime}~/~\texttt{rdinstret}~/~\texttt{getramused}
+system calls \\
+\bottomrule
+\end{tabular}
+\caption{Classification of added files. The user-space program set in
+Screenshot~\ref{ss:15} is the runtime counterpart of this table.}
+\end{table}
+
+% =====================================================================
+\section{Baseline Measurements}
+\label{sec:baseline}
+% =====================================================================
+
+\subsection{Fixed workload}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright}p{3.4cm} >{\raggedright\arraybackslash}p{10.8cm}}
+\toprule
+\rowcolor{softBlue}\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Prompts     & ``Once upon a time'', ``The quick brown fox'', ``In the beginning'' \\
+Steps       & 32 (\texttt{-n 32}) \\
+Temperature & 0 (\texttt{-t 0}) --- deterministic, so runs are comparable \\
+Model       & \texttt{stories15M.bin} (ID 1) \\
+CPUs        & 1 per node (\texttt{XV6\_CPUS=1} / \texttt{--smp 1}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{infobox}[Why 32 steps produce 31 tokens]
+Every run reports 31 generated tokens, because the first step consumes the
+prompt token. The figure is consistent across all runs and is not a dropped
+token.
+\end{infobox}
+
+\subsection{Single node}
+
+\screenshot{17}{Baseline prompt 1 under \texttt{XV6\_CPUS=1}. No
+\texttt{hart 1/2 starting} lines appear, confirming the single-CPU
+constraint.}{0.85}
+
+\screenshot{18}{Baseline prompt 2 --- weights served from cache.}{0.85}
+
+\screenshot{19}{Baseline prompt 3.}{0.85}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l r r r r}
+\toprule
+\rowcolor{softBlue}\textbf{Prompt} & \textbf{Total E2E} & \textbf{Inference} & \textbf{TTFT} & \textbf{Rate} \\
+\midrule
+Once upon a time \emph{(cold)} & 73{,}370\,ms & 6{,}933\,ms & 67{,}552\,ms & 4.47 tok/s \\
+The quick brown fox            & 7{,}875\,ms  & 7{,}280\,ms & 1{,}907\,ms  & 4.25 tok/s \\
+In the beginning               & 7{,}479\,ms  & 6{,}904\,ms & 1{,}466\,ms  & 4.49 tok/s \\
+\midrule
+\rowcolor{softGrey}\textbf{Mean} & --- & \textbf{7{,}039\,ms} & --- & \textbf{4.40 tok/s} \\
+\bottomrule
+\end{tabular}
+\caption{Single-node baseline, one CPU.}
+\label{tab:single}
+\end{table}
+
+\begin{infobox}[Reading the cold run correctly]
+The first run is not comparable to the others as inference time.
+\texttt{fetch\_model\_weights} alone accounts for 65{,}388\,ms --- 89.2\% of its
+total. This is corroborated \emph{independently} by the weight server's own log
+(Screenshot~\ref{ss:3}), whose metadata responses for the weights and the
+tokenizer are separated by roughly 65 seconds. Two unrelated instruments agree
+on the same number. Subsequent runs find both segments resident in shared
+memory, which is why their initial footprint is already \textasciitilde60\,MiB.
+On warm runs the workload is compute-bound: \texttt{matmul} takes 91.5\% and
+91.4\% of the two cached runs.
+\end{infobox}
+
+\subsection{Ring topologies}
+
+\screenshot{20}{Two-worker baseline with \texttt{--smp 1}.}{0.85}
+
+\screenshot{21}{Three-worker baseline with \texttt{--smp 1}.}{0.85}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l r r r}
+\toprule
+\rowcolor{softBlue}\textbf{Metric} & \textbf{Single node} & \textbf{2 workers} & \textbf{3 workers} \\
+\midrule
+Layer assignment  & ---        & w1 [0,3), w2 [3,6) & w1 [0,2), w2 [2,4), w3 [4,6) \\
+Generation time   & ---        & 23.1\,s   & 34.4\,s \\
+Ring RTT / token  & ---        & 394{,}643\,\textmu s & 617{,}844\,\textmu s \\
+\quad compute     & ---        & 183{,}486\,\textmu s & 241{,}723\,\textmu s \\
+\quad network     & ---        & 211{,}157\,\textmu s & 376{,}121\,\textmu s \\
+Master / token    & ---        & 321{,}344\,\textmu s & 445{,}802\,\textmu s \\
+\rowcolor{softGrey}\textbf{Throughput} & \textbf{4.40 tok/s} & \textbf{2.5 tok/s} & \textbf{1.6 tok/s} \\
+Result            & ---        & \textcolor{okGreen}{\textbf{PASS}} & \textcolor{okGreen}{\textbf{PASS}} \\
+\bottomrule
+\end{tabular}
+\caption{Ring baselines, one CPU per node. RPC drop counters were zero in both
+runs. All three topologies produced identical text.}
+\label{tab:ring}
+\end{table}
+
+\begin{infobox}[Interpretation: distribution makes this workload slower]
+Moving from two workers to three raises per-token network cost by \textbf{78\%},
+because each token traverses one additional ring hop. Per-token compute also
+rises by \textbf{32\%}, even though each worker now owns two layers instead of
+three. Since the arithmetic per token is fixed, that increase must come from
+fixed per-hop overhead rather than from the model: XDR encode/decode, RPC
+dispatch, and the IP reassembly that every 3{,}100-byte hop triggers by design
+(Figure~\ref{fig:F2}). Pipeline parallelism of this form pays off only when
+per-shard compute exceeds per-hop transport cost, and a six-layer, 58\,MiB model
+on an emulated segment does not reach that point.
+\end{infobox}
+
+\begin{resultbox}[Reproducibility]
+An earlier two-worker run under identical conditions gave 400{,}344\,\textmu s
+ring RTT against 394{,}643\,\textmu s here --- a difference of 1.4\%.
+\end{resultbox}
+
+\subsection{Instructions retired and cycles}
+\label{sec:counters}
+
+\subsubsection{Why a new method was needed}
+
+The milestone names instructions retired as the primary metric. Two obstacles
+appeared, and both are findings in their own right.
+
+\begin{nextbox}[Obstacle 1 --- the profiler does not expose it]
+\texttt{user/user.h:39--41} declares \texttt{rdcycle()}, \texttt{rdtime()} and
+\texttt{rdinstret()}, and all three have kernel implementations. The profiler
+uses only \texttt{rdtime}: \texttt{user/perf.c:260} computes every timing value
+as \texttt{rdtime() / 10000}. The primary metric is therefore unavailable from
+the supplied instrumentation.
+\end{nextbox}
+
+Reading the CSRs directly through the debugger seemed the obvious fallback. It
+produced numbers --- but the numbers were wrong, and detecting that mattered
+more than collecting them.
+
+\screenshot{6}{Reading \texttt{cycle} and \texttt{instret} under default QEMU.
+Three consecutive reads return identical values (a debugger cache artefact);
+after \texttt{maint flush register-cache} the values advance --- while the guest
+CPU is halted at a breakpoint.}{0.85}
+
+\begin{nextbox}[Obstacle 2 --- under default QEMU these CSRs are a clock]
+With the guest halted, two flushed reads five seconds apart differed by
+$6.80\times10^{10}$ on \emph{both} counters. A halted CPU retires no
+instructions. Across three prompts the two counters agreed to within 0.02\%,
+implying an IPC of exactly 1.000 for a matmul-bound workload, and the deltas
+scaled with wall-clock time at roughly $3\times10^{9}$ per second --- consistent
+with the host clock. Under default QEMU TCG these registers track host time.
+\end{nextbox}
+
+\subsubsection{The method we adopted}
+
+QEMU's instruction-counting mode makes virtual time advance with executed guest
+instructions. We derived a boot script with that one flag added, modifying no
+supplied file (Section~\ref{sec:runbook-icount}), and let GDB sample the
+counters automatically at syscall boundaries so that operator typing time is
+never inside the measured window:
+
+\begin{lstlisting}
+break sys_exec
+commands
+  silent
+  set $c0 = $cycle
+  set $i0 = $instret
+  printf "EXEC  c0=%llu  i0=%llu\n", $c0, $i0
+  continue
+end
+break sys_exit
+commands
+  silent
+  set $c1 = $cycle
+  set $i1 = $instret
+  printf "EXIT  cycles=%llu  instret=%llu\n", $c1 - $c0, $i1 - $i0
+  continue
+end
+\end{lstlisting}
+
+\screenshot{8}{Counters under \texttt{-icount shift=0}. Both read \textbf{exactly
+zero} at the reset vector and do not advance while halted --- the defect of
+Screenshot~\ref{ss:6} is gone. Four matched \texttt{EXEC}/\texttt{EXIT} pairs
+follow, the fourth being a repeat of prompt 2.}{0.85}
+
+\begin{table}[H]\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l r r}
+\toprule
+\rowcolor{softBlue}\textbf{Prompt} & \textbf{Instructions retired} & \textbf{Cycles} \\
+\midrule
+Once upon a time \emph{(cold)} & 30{,}377{,}225{,}649 & 30{,}393{,}887{,}055 \\
+The quick brown fox            & 2{,}567{,}585{,}445  & 2{,}567{,}876{,}745 \\
+In the beginning               & 2{,}568{,}318{,}954  & 2{,}568{,}586{,}354 \\
+\midrule
+\rowcolor{softGrey}\textbf{Mean} & \textbf{11{,}837{,}710{,}016} & \textbf{11{,}843{,}450{,}051} \\
+\midrule
+The quick brown fox \emph{(repeat)} & 2{,}566{,}551{,}451 & 2{,}566{,}926{,}252 \\
+\bottomrule
+\end{tabular}
+\caption{Counter measurements between \texttt{sys\_exec} and \texttt{sys\_exit},
+one CPU, \texttt{-icount shift=0}. The repeat is a reproducibility check and is
+excluded from the mean.}
+\label{tab:counters}
+\end{table}
+
+\begin{resultbox}[Four independent validations]
+\textbf{(1)}~Both counters read exactly zero at the reset vector and stay frozen
+while halted. \textbf{(2)}~The cold-run excess over a cached run is
+$27.8\times10^{9}$ instructions, or \textbf{91.5\%} of the cold total, against
+the profiler's independent attribution of \textbf{91.1\%} to
+\texttt{fetch\_model\_weights}. \textbf{(3)}~With \texttt{shift=0} one
+instruction is one nanosecond of virtual time, so $2.568\times10^{9}$
+instructions predicts \textasciitilde2.57\,s against the 2{,}517\,ms the
+profiler reported for the same run. \textbf{(4)}~Two runs of an identical prompt
+agree to within \textbf{0.04\%}.
+\end{resultbox}
+
+\begin{limitbox}[Four limitations we state rather than hide]
+\begin{enumerate}[leftmargin=*,topsep=2pt,itemsep=3pt]
+\item QEMU in \texttt{-icount} mode models roughly one instruction per cycle, so
+      the cycle column tracks the instruction column \emph{by construction} and
+      is not an independent hardware measurement. The small residual gap is idle
+      time.
+\item The window spans all instructions executed on the hart during the
+      \texttt{llama} process's lifetime, including kernel work --- syscalls,
+      traps, timer interrupts --- not user code alone. This also explains why
+      two runs of a deterministic workload differ slightly rather than matching
+      exactly.
+\item Timing printed under \texttt{-icount} is \emph{virtual} time (the runs
+      report 13.86 tok/s). None of it is used in
+      Tables~\ref{tab:single}--\ref{tab:ring}, which come from separate
+      wall-clock runs.
+\item \textbf{Ring counters were not collected.} The simulator emits latency,
+      compute, network, master and throughput figures but does not expose
+      \texttt{rdcycle} or \texttt{rdinstret}, and there is no supported way to
+      attach a counting debugger to its nodes without modifying the supplied
+      system. No instruction or cycle values are reported for the two- and
+      three-worker topologies.
+\end{enumerate}
+\end{limitbox}
+
+\screenshot{29}{Evidence recovery and backup. The \texttt{script} transcript
+initially appeared empty because the recording session had not yet exited; the
+capture shows it being located with \texttt{ps}, closed, and all four
+\texttt{EXEC}/\texttt{EXIT} pairs recovered intact, then the full evidence
+directory copied to external storage.}{0.85}
+
+% =====================================================================
+\section{Observations Log}
+% =====================================================================
+
+Each observation cites the file and line at which it was confirmed in the
+working tree. Screenshots~\ref{ss:30}--\ref{ss:34} contain the searches behind
+them.
+
+\screenshot{30}{The observation searches: \texttt{last\_seen\_ms},
+\texttt{remaining\_ms -= 10}, the capability TODO, the TTFT comment, the counter
+declarations, and the \texttt{ticks=} label.}{0.85}
+
+\screenshot{32}{\texttt{distinf.c:1023} passing \texttt{uptime()} into
+\texttt{now\_ms}, and the source of \texttt{discovery\_expire\_workers()}
+including the divergence comment.}{0.85}
+
+\screenshot{33}{The timing constants, and confirmation that
+\texttt{kernel/start.c} does not exist.}{0.85}
+
+\subsubsection*{Observation 1 --- fields named in milliseconds hold tick values}
+\texttt{user/discovery.h:116} declares \texttt{last\_seen\_ms}, assigned at
+\texttt{discovery.c:505}, \texttt{:580} and \texttt{:658} from a parameter named
+\texttt{now\_ms}. That parameter is supplied by \texttt{distinf.c:1023}, which
+passes \texttt{uptime()} --- a tick count. The arithmetic is nonetheless
+\emph{correct}: ages computed at \texttt{discovery.c:776} are compared against
+\texttt{SUSPECTED\_TIMEOUT} and \texttt{EXPIRED\_TIMEOUT}, both built from
+\texttt{HEARTBEAT\_INTERVAL\_TICKS}, and the rate limiter uses
+\texttt{DISCOVERY\_RL\_REFILL\_TICKS}. The defect is in naming, not behaviour.
+It still matters, because the same header mixes units directly:
+\texttt{MASTER\_POLL\_MS} (\texttt{discovery.h:33}) is a genuine millisecond
+value that must stay below a tick-valued timeout, and the comment at
+\texttt{discovery.h:29--30} performs that conversion by hand. A future edit
+comparing \texttt{last\_seen\_ms} against a millisecond constant would introduce
+a hundred-fold error and would look correct on inspection.
+
+\subsubsection*{Observation 2 --- RPC timeouts are burned, not measured}
+At \texttt{user/rpc.c:534} and \texttt{:538} the remaining timeout is decremented
+by a fixed constant (\texttt{remaining\_ms -= 10}) per unmatched or stale reply
+rather than by elapsed time. The code annotates the first site as a rough burn to
+be replaced with \texttt{uptime()}. Timeout accounting therefore depends on how
+many stray datagrams arrive rather than on the clock.
+
+\subsubsection*{Observation 3 --- capability-claim timeout is unimplemented}
+Marked outstanding at \texttt{user/discovery.h:22} and
+\texttt{user/discovery.c:794}. Neither the constant nor the logic exists, so a
+worker stalled in the probe stage is bounded only by heartbeat ageing.
+
+\subsubsection*{Observation 4 --- TTFT field documented in the wrong unit}
+\texttt{user/perf.h:132} declares \texttt{time\_to\_first\_token\_ms} with the
+comment ``cycles until first token output''. The profiler prints milliseconds.
+Field name and output agree; the comment does not.
+
+\subsubsection*{Observation 5 --- counter syscalls declared but unused}
+\texttt{user/user.h:39,41} declare \texttt{rdcycle()} and \texttt{rdinstret()},
+implemented at \texttt{0x80001506} and \texttt{0x80001526}. The profiler uses
+neither, deriving all timing from \texttt{rdtime()/10000}
+(\texttt{user/perf.c:253--260}). This is what motivated
+Section~\ref{sec:counters}.
+
+\subsubsection*{Observation 6 --- debug output mislabels its unit}
+\texttt{user/rpc.c:463} prints the label \texttt{ticks=} while line \texttt{464}
+supplies \texttt{timeout\_ms}. A reader debugging a timeout sees a millisecond
+value presented as ticks.
+
+\subsubsection*{Observation 7 --- QEMU's \texttt{cycle}/\texttt{instret} track host time by default}
+Established in Section~\ref{sec:counters}. Worth recording as an observation
+because it is a trap for anyone measuring this system: the values look
+plausible, and the debugger's register cache makes repeated reads appear stable,
+which can be mistaken for a correctly halted counter.
+
+\subsubsection*{Observation 8 --- documentation referenced but absent}
+\texttt{user/discovery.c:782} states the PENDING lifecycle divergence is
+documented as a follow-up in \texttt{README.md}. Searching \texttt{README.md},
+\texttt{HANDOFF.md}, \texttt{RPC\_README.md} and \texttt{xv6-riscv/README} for
+``pending'' returned no matches.
+
+\subsubsection*{Observation 9 --- partial RFC 4506 conformance, by design}
+\texttt{user/distinf.h:14--20} records that newer payloads are XDR-encoded per
+RFC 4506 --- unsigned integers as 32-bit big-endian (\S4.2), activations as
+canonical big-endian binary32 (\S4.6, \S4.12) --- while three legacy discovery
+payloads (\texttt{worker\_info\_t}, \texttt{set\_neighbor\_t},
+\texttt{cap\_ack\_t}) remain raw little-endian C structs. The divergence is
+deliberate and said to be recorded in \texttt{README.md}, where, as in
+Observation~8, it was not found. The boundary is not clean even within one
+message: \texttt{distinf.h:35} notes that \texttt{infer\_hop\_t} itself is
+``kept a raw little-endian struct like the other legacy hops'', so a
+\texttt{PROC\_INFER\_REQ} packet carries a little-endian header followed by a
+big-endian activation array (Figure~\ref{fig:F2}).
+
+\begin{infobox}[Why these nine matter for Milestone 2]
+Three are latent correctness hazards (1, 2, 3), three are documentation defects
+that will mislead a future reader (4, 6, 8), one is a measurement trap (7), one
+is a known standards gap (9), and one is the instrumentation gap we had to work
+around (5). Observations 1, 2 and 3 are the candidates most likely to become
+code changes.
+\end{infobox}
+
+% =====================================================================
+\section{Related Systems}
+% =====================================================================
+
+\begin{longtable}{>{\raggedright}p{2.5cm} >{\raggedright}p{5.6cm} >{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+\rowcolor{softBlue}\textbf{System} & \textbf{Provides what this project does not} & \textbf{This project provides what it does not} \\
+\midrule
+\endhead
+Stock xv6-riscv &
+A minimal, auditable teaching kernel with complete C sources and no added attack
+surface; 21 system calls. &
+Networking, RPC/XDR, shared memory, threads, resource limits, capabilities,
+entropy, W\^{}X, performance counters and a distributed inference runtime --- 38
+additional system calls. \\
+\addlinespace
+Linux &
+Mature virtual memory, a real scheduler, SMP scaling, filesystems, a full
+network stack with congestion control, security modules, and production tooling
+(perf, eBPF). &
+A tractable codebase in which the entire inference path, from syscall entry to
+activation transport, can be read and traced end to end within one milestone. \\
+\addlinespace
+Pipeline-parallel inference systems &
+Overlap of compute and communication, micro-batching, collective communication
+libraries, kernel fusion, quantisation, and schedulers that hide hop latency. &
+An explicit, readable protocol at every hop: the activation is visible on the
+wire as a documented RFC 5531 payload rather than inside an opaque collective. \\
+\bottomrule
+\caption{Comparison with related systems.}
+\end{longtable}
+
+% =====================================================================
+\section{Contributions}
+% =====================================================================
+
+No changes were committed to the supplied repository; its history remains a
+single commit (Appendix~G). The items below are therefore candidate
+improvements, each supported by evidence in this report.
+
+\begin{enumerate}[leftmargin=*,itemsep=5pt]
+\item \textbf{A clean-checkout runbook} including the \texttt{chmod +x} step
+      absent from the supplied instructions, without which every boot script
+      fails on a fresh clone.
+\item \textbf{A working procedure for the milestone's primary metric.}
+      Instructions retired cannot be obtained from the supplied profiler, and
+      reading the CSRs directly yields host time. Launching QEMU with
+      \texttt{-icount shift=0} produces deterministic counts without modifying
+      any supplied file, validated against four independent signals.
+\item \textbf{Documentation of the counter instrumentation gap}
+      (Observations 5 and 7), including the evidence that distinguishes a
+      genuine counter from an emulated clock.
+\item \textbf{Documentation of the discovery unit mismatch} (Observation~1),
+      with the analysis that the arithmetic is currently correct and the risk is
+      prospective.
+\item \textbf{The RPC timeout-accounting observation} (Observation~2).
+\item \textbf{Two documentation gaps} (Observations 8 and 9): comments directing
+      the reader to \texttt{README.md} entries that do not exist.
+\item \textbf{A corrected worker lifecycle diagram} (Figure~\ref{fig:F3}) that
+      matches the implementation rather than the supplied
+      \texttt{statediagram.png}, with the divergence explained from the code.
+\item \textbf{Architecture documentation and the full figure set}, authored as
+      diffable Mermaid sources so later milestones can amend rather than
+      redraw them.
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section*{Appendices}
+\addcontentsline{toc}{section}{Appendices}
+% =====================================================================
+
+\lstdefinestyle{evidence}{basicstyle=\ttfamily\tiny,breaklines=true,frame=single,framerule=0.4pt,rulecolor=\color{inkGrey},backgroundcolor=\color{white},xleftmargin=0pt,columns=fixed}
+
+\subsection*{Appendix A --- Single-node baseline transcript}
+\lstinputlisting[style=evidence]{evidence_clean/G_baseline_single.txt}
+
+\subsection*{Appendix B1 --- Two-worker ring baseline}
+\lstinputlisting[style=evidence]{evidence_clean/H_baseline_ring2.txt}
+
+\subsection*{Appendix B2 --- Three-worker ring baseline}
+\lstinputlisting[style=evidence]{evidence_clean/I_baseline_ring3.txt}
+
+\subsection*{Appendix C --- Weight-fetch transcript}
+\lstinputlisting[style=evidence]{evidence_clean/C_weight_fetch.txt}
+
+\subsection*{Appendix D1 --- Kernel static inspection}
+\lstinputlisting[style=evidence]{evidence_clean/D_kernel_static.txt}
+
+\subsection*{Appendix D2 --- Live kernel debugger trace}
+\lstinputlisting[style=evidence]{evidence_clean/D_kernel_gdb.txt}
+
+\subsection*{Appendix E --- Warm-up binary analysis}
+\lstinputlisting[style=evidence]{evidence_clean/E_warmup.txt}
+
+\subsection*{Appendix F --- Regression suite results}
+\lstinputlisting[style=evidence]{evidence_clean/F_regression.txt}
+
+\subsection*{Appendix G --- Git commit log of the supplied repository}
+
+\begin{lstlisting}
+$ git log --pretty=format:'%h | %ad | %an | %s' --date=short
+dd166bf | 2026-09-08 | Afaf Irfan | Initial commit
+\end{lstlisting}
+
+\subsection*{Appendix H1 --- Counters under default QEMU (host-time behaviour)}
+\lstinputlisting[style=evidence]{evidence_clean/J_counters.txt}
+
+\subsection*{Appendix H2 --- GDB counter-sampling script}
+\lstinputlisting[style=evidence,basicstyle=\ttfamily\footnotesize]{evidence_clean/J_counters.gdb}
+
+\subsection*{Appendix H3 --- Counters under \texttt{-icount shift=0}}
+\lstinputlisting[style=evidence]{evidence_clean/K_counters_icount.txt}
+
+\subsection*{Appendix I --- AI-use disclosure}
+
+Generative AI tools, including ChatGPT and Claude, were used to help interpret
+the assignment requirements, format terminal commands, troubleshoot
+command-line usage, organise experimental evidence, and assist with drafting and
+structuring this report. Every technical claim was checked against the supplied
+repository source, kernel symbol and disassembly output, debugger traces, and
+the execution logs captured during this milestone; all tables and figures were
+populated from those captures rather than from any model's recollection. Where a
+value could not be obtained from the system --- the ring instruction counters ---
+no value is reported. All AI-assisted material was reviewed by the team before
+inclusion.
+
+\subsection*{Appendix J --- Team repository}
+
+Report sources, Mermaid figure sources, rendered figures, screenshots and the
+evidence transcripts are maintained at
+\url{https://github.com/Sagarlekhraj-19/OS_project} and will carry the later milestones.
+
+\end{document}

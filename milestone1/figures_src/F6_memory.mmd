@@ -1,0 +1,13 @@
+block-beta
+columns 3
+  A["MAXVA = 1L &lt;&lt; 38 = 0x40_0000_0000 (256 GiB VA limit) &mdash; riscv.h:430"]:3
+  B["TRAMPOLINE = MAXVA - PGSIZE &mdash; memlayout.h:49"]:3
+  C["TRAPFRAME = TRAMPOLINE - PGSIZE &mdash; memlayout.h:65"]:3
+  D["USYSCALL = TRAPFRAME - PGSIZE &mdash; memlayout.h:67"]:3
+  E["User stack region &mdash; observed a1 = 0x3f_ffff_9df8 in live sys_exec trace"]:3
+  F["Model weights: stories15M.bin<br/>60,816,028 B = 58.0 MiB<br/>shared memory ID 0"]:2
+  G["Tokenizer<br/>433,869 B<br/>shared memory ID 1"]:1
+  H["Activations + RunState<br/>+ KV cache (max_seq)"]:1
+  I["3 worker threads<br/>thread_create stacks"]:1
+  J["Process base<br/>1.7 MiB at start"]:1
+  K["Peak RSS 66.5 MiB of 256 MiB guest RAM (qemu -m 256M) &mdash; 26% used"]:3

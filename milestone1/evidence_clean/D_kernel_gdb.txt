@@ -1,0 +1,107 @@
+Script started on 2026-09-22 17:54:06+05:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="105" LINES="30"]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ gdb-multiarch xv6-riscv/kernel/kerne
+
+GNU gdb (Ubuntu 17.1-2ubuntu1) 17.1
+Copyright (C) 2025 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+❌️ xv6-riscv/kernel/kerne: No such file or directory.
+(gdb) target remote localhost:26000
+
+Remote debugging using localhost:26000
+⚠️ warning: No executable has been specified and target does not support
+determining executable automatically.  Try using the "file" command.
+0x0000000000001000 in ?? ()
+(gdb) continue
+
+Continuing.
+
+
+
+^C
+Program received signal SIGINT, Interrupt.
+0x000000008000a5f6 in ?? ()
+
+(gdb)    file xv6-riscv/kernel/kernel
+
+A program is being debugged already.
+Are you sure you want to change the file? (y or n) y
+
+Reading symbols from xv6-riscv/kernel/kernel...
+(No debugging symbols found in xv6-riscv/kernel/kernel)
+(gdb)   break sys_exec
+
+Breakpoint 1 at 0x80005856
+(gdb) contineuue
+
+Continuing.
+
+Breakpoint 1, 0x0000000080005856 in sys_exec ()
+
+(gdb) backtrace
+
+#0  0x0000000080005856 in sys_exec ()
+#1  0x00000000800014dc in syscall ()
+#2  0x0000000080001224 in usertrap ()
+#3  0x0000003ffffff124 in ?? ()
+(gdb) info registers a0 a1 a2
+
+a0             0x1	1
+a1             0x3fffff9df8	274877881848
+a2             0x4033	16435
+(gdb) x/i $pc
+
+=> 0x80005856 <sys_exec+30>:	jal	0x8000142c <argaddr>
+(gdb) stepi
+
+0x000000008000142c in argaddr ()
+
+(gdb) x/i $pc
+
+=> 0x8000142c <argaddr>:	addi	sp,sp,-32
+(gdb) delete
+
+Delete all breakpoints, watchpoints, tracepoints, and catchpoints? (y or n) y
+
+(gdb) continue
+
+Continuing.
+^C
+Program received signal SIGINT, Interrupt.
+0x0000000080006bda in scheduler ()
+
+(gdb) quirt
+
+A debugging session is active.
+
+	Inferior 1 [process 1] will be detached.
+
+Quit anyway? (y or n) y
+
+Detaching from program: /home/sagar/Milestone-1-/xv6-riscv/kernel/kernel, process 1
+Ending remote debugging.
+[Inferior 1 (process 1) detached]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ exit
+
+exit
+
+Script done on 2026-09-22 18:01:32+05:00 [COMMAND_EXIT_CODE="0"]

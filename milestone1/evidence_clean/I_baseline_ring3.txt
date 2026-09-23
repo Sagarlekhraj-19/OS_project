@@ -1,0 +1,40 @@
+Script started on 2026-09-22 18:12:37+05:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="107" LINES="30"]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ python server/distinf_sim.py --workers 3 --model 1 --steps 32 --prompt "Once upon a time" --smp 1
+
+[sim] staging 4 prebuilt node image(s)...
+[sim] starting host mcast switch (weight server on the segment)...
+[sim] booting 4 node(s) (timeout 280s each)...
+[sim] master: expecting 3 worker(s), model 1 (stories15M), 32 tokens
+[sim] OK  worker1 registered (0.5s)
+[sim] OK  worker2 registered (0.5s)
+[sim] OK  worker3 registered (0.5s)
+[sim] OK  3 worker(s) registered (serialized)
+[sim] OK  layers assigned
+[sim] OK  worker3 shard resident (19s)
+[sim] OK  worker2 shard resident (20s)
+[sim] OK  worker1 shard resident (20s)
+[sim] OK  all shards resident -- generating
+
+[sim] ==== generated ====
+Once upon a time , there was a little girl named L ily . She loved to play outside in the sun sh ine . One day , she saw a big
+[sim] ===================
+[sim] ==================== run summary ====================
+[sim]  topology      master 10.0.0.2 + 3 worker(s) | model 1 (stories15M) | 32 steps
+[sim]  build         4 image(s) in 0s
+[sim]  boot          master 3s | worker1 3s | worker2 3s | worker3 3s
+[sim]  registration  worker1 0.5s | worker2 0.5s | worker3 0.5s   (serialized)
+[sim]  layers        w1 [0,2) | w2 [2,4) | w3 [4,6)
+[sim]  shard fetch   worker3 19s | worker2 20s | worker1 20s
+[sim]  final ring    3/3 worker(s)
+[sim]  generation    32 token(s) in 34.4s
+[sim]  latency       latency/token (avg over 32): ring rtt 617844 us = compute 241723 us + network 376121 us | master 445802 us | 1.6 tok/s
+[sim]  rpc drops     malformed 0 | rate-limited 0 | bad-prog 0 | unknown-proc 0
+[sim]  logs          /tmp/distinf_sim/{master,worker1..N}.log
+[sim]  result        PASS
+[sim] =====================================================
+[sim] PASS
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$  exit
+
+exit
+
+Script done on 2026-09-22 18:15:23+05:00 [COMMAND_EXIT_CODE="0"]

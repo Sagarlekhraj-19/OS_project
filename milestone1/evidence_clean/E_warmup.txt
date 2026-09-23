@@ -1,0 +1,50 @@
+Script started on 2026-09-22 18:03:27+05:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="107" LINES="30"]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ cd warmup
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmupsagar@DESKTOP-KC68DQ7:~/Milestone-1-/warmup$ ls
+
+README.md  build  include
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmupsagar@DESKTOP-KC68DQ7:~/Milestone-1-/warmup$ riscv64-unknown-elf-nm build/challenge | grep -E ' [tT] '
+
+000000000001125c T __DATA_BEGIN__
+000000000001125c T __SDATA_BEGIN__
+000000000001125c T _edata
+000000000001023c T _start
+00000000000101a6 T bar
+00000000000101ea T compute
+00000000000100e8 T fib
+0000000000010160 T foo
+000000000001013e T helper
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmupsagar@DESKTOP-KC68DQ7:~/Milestone-1-/warmup$ for f in compute foo bar helper fib; do
+
+    echo>     echo "========== $f =========="
+
+>     riscv64-unknown-elf-objdump -d --disassemble=$f build/challenge | grep -E '<.*>:|jal|call'
+
+> done
+
+========== compute ==========
+00000000000101ea <compute>:
+   101fe:	f63ff0ef          	jal	10160 <foo>
+   1021a:	f8dff0ef          	jal	101a6 <bar>
+========== foo ==========
+0000000000010160 <foo>:
+   10174:	fcbff0ef          	jal	1013e <helper>
+   1018e:	f5bff0ef          	jal	100e8 <fib>
+========== bar ==========
+00000000000101a6 <bar>:
+   101c4:	f9dff0ef          	jal	10160 <foo>
+   101d2:	f8fff0ef          	jal	10160 <foo>
+========== helper ==========
+000000000001013e <helper>:
+========== fib ==========
+00000000000100e8 <fib>:
+   10116:	fd3ff0ef          	jal	100e8 <fib>
+   10128:	fc1ff0ef          	jal	100e8 <fib>
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-/warmupsagar@DESKTOP-KC68DQ7:~/Milestone-1-/warmup$ cd ..
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ exit
+
+exit
+
+Script done on 2026-09-22 18:03:57+05:00 [COMMAND_EXIT_CODE="0"]

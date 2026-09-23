@@ -1,0 +1,23 @@
+flowchart LR
+    WS["<b>Weight Server</b><br/>server/server.py<br/>UDP 9999 &mdash; LLM-RFTP"]
+    M["<b>Master xv6 node</b><br/>10.0.0.2<br/>user/distinf.c:1551"]
+    W1["<b>Worker 1</b><br/>layers [0,3)"]
+    W2["<b>Worker 2</b><br/>layers [3,6)"]
+    WN["<b>Worker N</b><br/>up to MAX_WORKERS = 16"]
+
+    WS -->|"model weights"| M
+    WS -->|"shard weights"| W1
+    WS -->|"shard weights"| W2
+    WS -->|"shard weights"| WN
+
+    M -->|"RPC + XDR<br/>PROC_ASSIGN_LAYERS (9)"| W1
+    W1 -->|"activation<br/>PROC_INFER_REQ (4)"| W2
+    W2 -->|"activation"| WN
+    WN -->|"final activation<br/>INFER_FLAG_FINAL"| M
+
+    classDef server fill:#8B1A1A,stroke:#5c1111,color:#fff,rx:8,ry:8
+    classDef master fill:#174EA6,stroke:#0f3576,color:#fff,rx:8,ry:8
+    classDef worker fill:#E8F0FA,stroke:#174EA6,color:#0f3576,rx:8,ry:8
+    class WS server
+    class M master
+    class W1,W2,WN worker

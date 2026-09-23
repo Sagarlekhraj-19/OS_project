@@ -1,0 +1,94 @@
+Script started on 2026-09-22 18:31:03+05:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="108" LINES="30"]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ gdb-multiarch xv6-riscv/kernel/kernel
+
+GNU gdb (Ubuntu 17.1-2ubuntu1) 17.1
+Copyright (C) 2025 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from xv6-riscv/kernel/kernel...
+(No debugging symbols found in xv6-riscv/kernel/kernel)
+(gdb) target remote localhost:26000
+
+Remote debugging using localhost:26000
+0x0000000000001000 in ?? ()
+(gdb) maint flush register-cache
+
+Register cache flushed.
+(gdb) info registers cycle instret
+
+cycle          0x0	0
+instret        0x0	0
+(gdb) maint flush register-cache
+
+Register cache flushed.
+(gdb) info registers cycle instret
+
+cycle          0x0	0
+instret        0x0	0
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) 
+
+(gdb) source evidence/J_counters.gdb
+
+Breakpoint 1 at 0x80005856
+Breakpoint 2 at 0x80001556
+(gdb) continue
+
+Continuing.
+EXEC  c0=830664612  i0=830016007
+EXEC  c0=7906513121  i0=837797681
+EXIT  cycles=30393887055  instret=30377225649
+EXEC  c0=229959306968  i0=31292000196
+EXIT  cycles=2567876745  instret=2567585445
+EXEC  c0=234908997604  i0=33881023002
+EXIT  cycles=2568586354  instret=2568318954
+EXEC  c0=240174862080  i0=36470904650
+EXIT  cycles=2566926252  instret=2566551451
+[Inferior 1 (process 1) exited normally]
+
+(gdb) 
+Script done on 2026-09-22 18:45:29+05:00 [COMMAND_EXIT_CODE="0"]

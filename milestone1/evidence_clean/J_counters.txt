@@ -1,0 +1,84 @@
+Script started on 2026-09-22 18:20:46+05:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="108" LINES="30"]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ gdb-multiarch xv6-riscv/kernel/kernel
+
+GNU gdb (Ubuntu 17.1-2ubuntu1) 17.1
+Copyright (C) 2025 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from xv6-riscv/kernel/kernel...
+(No debugging symbols found in xv6-riscv/kernel/kernel)
+(gdb) target remote localhost:26000
+
+Remote debugging using localhost:26000
+0x0000000000001000 in ?? ()
+(gdb) info registers cycle instret
+
+cycle          0x592a37411166	98037850509670
+instret        0x592a376a4c4f	98037853211727
+(gdb) info registers cycle instret
+
+cycle          0x592a37411166	98037850509670
+instret        0x592a376a4c4f	98037853211727
+(gdb) info registers cycle instret
+
+cycle          0x592a37411166	98037850509670
+instret        0x592a376a4c4f	98037853211727
+(gdb) maint flush register-cache
+
+Register cache flushed.
+(gdb) info registers cycle instret
+
+cycle          0x5989916836a8	98447384917672
+instret        0x598991854efb	98447386824443
+(gdb) maint flush register-cache
+
+Register cache flushed.
+(gdb) info registers cycle instret
+
+cycle          0x599968e38303	98515424609027
+instret        0x599968fd81ae	98515426312622
+(gdb) source evidence/J_counters.gdb
+
+Breakpoint 1 at 0x80005856
+Breakpoint 2 at 0x80001556
+(gdb) cotnnuentiunue
+
+Continuing.
+EXEC  c0=98748441155799  i0=98748449271445
+EXEC  c0=98757533992445  i0=98757541664583
+EXIT  cycles=245908209195  instret=245908374927
+EXEC  c0=99016808501922  i0=99016820389506
+EXIT  cycles=24399678045  instret=24395546821
+EXEC  c0=99052440255047  i0=99052451102269
+EXIT  cycles=23991320284  instret=23985927532
+^C
+Program received signal SIGINT, Interrupt.
+0x0000000080006bda in scheduler ()
+
+(gdb) quit
+
+A debugging session is active.
+
+	Inferior 1 [process 1] will be detached.
+
+Quit anyway? (y or n) y
+
+Detaching from program: /home/sagar/Milestone-1-/xv6-riscv/kernel/kernel, process 1
+Ending remote debugging.
+[Inferior 1 (process 1) detached]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ exit
+
+exit
+
+Script done on 2026-09-22 18:27:26+05:00 [COMMAND_EXIT_CODE="0"]

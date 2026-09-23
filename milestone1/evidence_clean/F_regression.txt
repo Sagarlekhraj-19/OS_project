@@ -1,0 +1,71 @@
+Script started on 2026-09-22 17:35:51+05:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="107" LINES="30"]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pytest server/kernel_regression_test.py -v --noconftest
+
+=========================================== test session starts ===========================================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /home/sagar/Milestone-1-/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/sagar/Milestone-1-
+collecting ... 
+collected 14 items                                                                                        
+
+server/kernel_regression_test.py::test_case[thread_stack] PASSED                                    [  7%]
+server/kernel_regression_test.py::test_case[canary] PASSED                                          [ 14%]
+server/kernel_regression_test.py::test_case[mem_rlimit_as] PASSED                                   [ 21%]
+server/kernel_regression_test.py::test_case[mem_inherit] PASSED                                     [ 28%]
+server/kernel_regression_test.py::test_case[exec_rlimit] PASSED                                     [ 35%]
+server/kernel_regression_test.py::test_case[cpu_rlimit] PASSED                                      [ 42%]
+server/kernel_regression_test.py::test_case[cpu_sleep] PASSED                                       [ 50%]
+server/kernel_regression_test.py::test_case[cap_rlimit] PASSED                                      [ 57%]
+server/kernel_regression_test.py::test_case[getentropy] PASSED                                      [ 64%]
+server/kernel_regression_test.py::test_case[wx_reject] PASSED                                       [ 71%]
+server/kernel_regression_test.py::test_case[id_priv] PASSED                                         [ 78%]
+server/kernel_regression_test.py::test_canary_per_exec PASSED                                       [ 85%]
+server/kernel_regression_test.py::test_stack_aslr PASSED                                            [ 92%]
+server/kernel_regression_test.py::test_usertests_clean PASSED                                       [100%]
+
+===================================== 14 passed in 112.26s (0:01:52) ======================================
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pytest server/distinf_regression_test.py -v --noconftest
+
+=========================================== test session starts ===========================================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /home/sagar/Milestone-1-/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/sagar/Milestone-1-
+collecting ... 
+collected 8 items                                                                                         
+
+server/distinf_regression_test.py::test_ring_generates 
+
+PASSED                                       [ 12%]
+server/distinf_regression_test.py::test_matches_single_node PASSED                                  [ 25%]
+server/distinf_regression_test.py::test_survives_worker_loss[mid_ring] SKIPPED (long run; set D...) [ 37%]
+server/distinf_regression_test.py::test_survives_worker_loss[tail] SKIPPED (long run; set DISTI...) [ 50%]
+server/distinf_regression_test.py::test_capability_lie_is_refused SKIPPED (long run; set DISTIN...) [ 62%]
+server/distinf_regression_test.py::test_corrupted_output_is_not_detected[signflip] SKIPPED (lon...) [ 75%]
+server/distinf_regression_test.py::test_corrupted_output_is_not_detected[zero] SKIPPED (long ru...) [ 87%]
+server/distinf_regression_test.py::test_capability_lie_above_probe_ceiling_is_accepted SKIPPED      [100%]
+
+================================ 2 passed, 6 skipped in 232.64s (0:03:52) =================================
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ 
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pytest server/weightfetch_regression_test.py -v --noconftest
+
+=========================================== test session starts ===========================================
+platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /home/sagar/Milestone-1-/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/sagar/Milestone-1-
+collecting ... 
+collected 4 items                                                                                         
+
+server/weightfetch_regression_test.py::test_range_fetch_is_byte_exact[range_digest_aligned] PASSED  [ 25%]
+server/weightfetch_regression_test.py::test_range_fetch_is_byte_exact[range_digest_unaligned] PASSED [ 50%]
+server/weightfetch_regression_test.py::test_undeclared_flow_is_rate_limited PASSED                  [ 75%]
+server/weightfetch_regression_test.py::test_worker_survives_absent_master PASSED                    [100%]
+
+=========================================== 4 passed in 28.11s ============================================
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$    pytest server/weightfetch_regression_test.py -v --noconftestexit
+
+exit
+
+Script done on 2026-09-22 17:49:27+05:00 [COMMAND_EXIT_CODE="0"]

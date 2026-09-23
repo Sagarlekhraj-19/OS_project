@@ -1,0 +1,17 @@
+flowchart TD
+    S["_start<br/>0x1023c"] --> C["compute<br/>0x101ea"]
+    C -->|"jal @0x101fe"| F["foo<br/>0x10160"]
+    C -->|"jal @0x1021a"| B["bar<br/>0x101a6"]
+    B -->|"jal @0x101c4"| F
+    B -->|"jal @0x101d2"| F
+    F -->|"jal @0x10174"| H["helper<br/>0x1013e<br/>(leaf)"]
+    F -->|"jal @0x1018e"| FI["fib<br/>0x100e8"]
+    FI -->|"jal @0x10116"| FI
+    FI -->|"jal @0x10128"| FI
+
+    classDef entry fill:#8B1A1A,stroke:#5c1111,color:#fff,rx:6,ry:6
+    classDef node1 fill:#174EA6,stroke:#0f3576,color:#fff,rx:6,ry:6
+    classDef leaf  fill:#E8F0FA,stroke:#174EA6,color:#0f3576,rx:6,ry:6
+    class S entry
+    class C,F,B,FI node1
+    class H leaf

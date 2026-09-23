@@ -1,0 +1,18 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Pending : PROC_AUTH_HELLO<br/>discovery.c:288
+    Pending --> Active : capability probe succeeds<br/>PROC_CAP_ACK (2)
+    Active --> Suspected : silent for SUSPECTED_TIMEOUT<br/>400 ticks (~40 s)
+    Suspected --> Active : PROC_HEARTBEAT (5) received
+    Suspected --> Expired : silent for EXPIRED_TIMEOUT<br/>800 ticks (~80 s)
+    Pending --> Suspected : aged like ACTIVE<br/>DIVERGENCE from supplied diagram
+    Expired --> Pending : re-registration
+
+    note right of Active
+        TICK_HZ = 10 so 1 tick = 100 ms
+        HEARTBEAT_INTERVAL_TICKS = 200 (~20 s)
+        MISS_SUSPECTED = 2, MISS_EXPIRED = 4
+        MASTER_POLL_MS = 5000 (~5 s)
+        States: discovery.h:13-16
+        MAX_WORKERS = 16
+    end note

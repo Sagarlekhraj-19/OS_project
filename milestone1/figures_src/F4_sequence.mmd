@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant M as Master<br/>distinf.c:1551
+    participant W1 as Worker 1<br/>layers 0-2
+    participant W2 as Worker 2<br/>layers 3-5
+
+    rect rgb(232,240,250)
+    Note over M,W2: Setup phase - once per run
+    W1->>M: PROC_AUTH_HELLO (1) + PSK-HMAC identity
+    M->>W1: PROC_CAP_PROBE (3)
+    W1->>M: PROC_CAP_ACK (2)
+    M->>W1: PROC_ASSIGN_LAYERS (9) [0,3) - 14 words
+    W1->>M: PROC_SHARD_READY (10) status = 0
+    end
+
+    rect rgb(245,235,235)
+    Note over M,W2: Generation phase - repeated 32 times
+    M->>W1: PROC_INFER_REQ (4) pos, activation
+    W1->>W1: shard_forward() layers 0-2
+    W1->>W2: PROC_INFER_REQ (4) hop+1, compute_us accumulated
+    W2->>W2: shard_forward() layers 3-5
+    W2->>M: PROC_INFER_REQ INFER_FLAG_FINAL
+    M->>M: classifier matmul, sample, decode
+    end
+
+    Note over M,W2: Measured: ring RTT 394,643 us/token<br/>= compute 183,486 + network 211,157

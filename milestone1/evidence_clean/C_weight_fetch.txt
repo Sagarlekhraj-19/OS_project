@@ -1,0 +1,25 @@
+Script started on 2026-09-22 17:26:33+05:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="107" LINES="30"]
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ ./boot.sh
+
+
+xv6 kernel is booting
+
+Scheduler: Round Robin (Default)
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ testftp
+Starting LLM file transfer test...
+PASS    Successfully fetched tokenizer: 433869 bytes
+  Final SHA-256: 50a52ef822ee9e83de5ce9d0be0a025a773d019437f58b5ff9dcafb063ece361
+---
+PASS    Successfully fetched weights: 60816028 bytes
+  Final SHA-256: cd590644d963867a2b6e5a1107f51fad663c41d79c149fbecbbb1f95fa81f49a
+PASS   LLM file transfer test completed
+$ QEMU: Terminated
+
+]0;sagar@DESKTOP-KC68DQ7: ~/Milestone-1-sagar@DESKTOP-KC68DQ7:~/Milestone-1-$ exit
+
+exit
+
+Script done on 2026-09-22 17:29:16+05:00 [COMMAND_EXIT_CODE="0"]
